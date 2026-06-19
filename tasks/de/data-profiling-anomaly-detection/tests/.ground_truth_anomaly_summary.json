@@ -1,0 +1,13 @@
+{
+  "sensors_with_anomalies": [
+    "S2",
+    "S3",
+    "S5",
+    "S7"
+  ],
+  "has_point_anomalies": true,
+  "has_drift_anomalies": true,
+  "has_variance_anomalies": true,
+  "total_rows": 100000,
+  "n_sensors": 10
+}

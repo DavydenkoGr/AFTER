@@ -1,0 +1,7 @@
+{
+  "url": "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FSWE-bench_Pro&config=default&split=test&offset=528&length=1",
+  "dataset": "ScaleAI/SWE-bench_Pro",
+  "config": "default",
+  "split": "test",
+  "row_index": 528
+}

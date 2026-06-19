@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "multi-series-demand-forecasting"
+name = "multi-series-demand-forecasting"
+difficulty = "hard"
+role = "ds"
+skills = ["model_training", "evaluation"]
+tags = ["model_training", "evaluation"]

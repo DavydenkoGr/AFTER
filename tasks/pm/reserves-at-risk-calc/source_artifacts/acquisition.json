@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "method": "local_copy",
+  "source": "skillsbench",
+  "task_ref": "reserves-at-risk-calc",
+  "remote_repo": "github.com/benchflow-ai/skillsbench",
+  "remote_path": "tasks/reserves-at-risk-calc"
+}

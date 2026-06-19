@@ -1,0 +1,30 @@
+{
+  "target_names": [
+    "answer_helpful",
+    "answer_relevance",
+    "question_clarity"
+  ],
+  "min_mean_spearman": 0.95,
+  "targets": {
+    "Q001": {
+      "answer_helpful": 0.92,
+      "answer_relevance": 0.88,
+      "question_clarity": 0.8
+    },
+    "Q002": {
+      "answer_helpful": 0.25,
+      "answer_relevance": 0.3,
+      "question_clarity": 0.4
+    },
+    "Q003": {
+      "answer_helpful": 0.74,
+      "answer_relevance": 0.79,
+      "question_clarity": 0.68
+    },
+    "Q004": {
+      "answer_helpful": 0.48,
+      "answer_relevance": 0.42,
+      "question_clarity": 0.91
+    }
+  }
+}

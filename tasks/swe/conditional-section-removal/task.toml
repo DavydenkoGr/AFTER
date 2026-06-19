@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "conditional-section-removal"
+name = "conditional-section-removal"
+difficulty = "easy"
+role = "swe"
+skills = ["docx"]
+tags = ["docx"]

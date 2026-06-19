@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "template-filler-validation"
+name = "template-filler-validation"
+difficulty = "easy"
+role = "swe"
+skills = ["docx", "testing"]
+tags = ["docx", "testing"]

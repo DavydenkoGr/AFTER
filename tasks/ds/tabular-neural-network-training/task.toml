@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "tabular-neural-network-training"
+name = "tabular-neural-network-training"
+difficulty = "hard"
+role = "ds"
+skills = ["model_training"]
+tags = ["model_training"]

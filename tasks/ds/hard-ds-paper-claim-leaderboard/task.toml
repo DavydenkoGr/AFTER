@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-ds-paper-claim-leaderboard"
+name = "Paper claim audit and corrected leaderboard"
+difficulty = "extra-hard"
+role = "ds"
+skills = ["factchecking", "pdf", "evaluation"]
+tags = ["factchecking", "pdf", "evaluation"]

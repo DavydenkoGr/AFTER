@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "llm-slide-schema-validation"
+name = "llm-slide-schema-validation"
+difficulty = "easy"
+role = "genai"
+skills = ["pptx"]
+tags = ["pptx"]

@@ -1,0 +1,56 @@
+{
+  "canonical_rows": [
+    {
+      "partner_id": "P1",
+      "sku": "SKU-1",
+      "quantity_kg": 1.2,
+      "category": "beverage",
+      "lot_id": "L1"
+    },
+    {
+      "partner_id": "P2",
+      "sku": "SKU-2",
+      "quantity_kg": 2.26796,
+      "category": "snack",
+      "lot_id": "L2"
+    },
+    {
+      "partner_id": "P5",
+      "sku": "SKU-5",
+      "quantity_kg": 0.25,
+      "category": "snack",
+      "lot_id": "L5"
+    },
+    {
+      "partner_id": "P6",
+      "sku": "SKU-6",
+      "quantity_kg": 1.36078,
+      "category": "beverage",
+      "lot_id": "L6"
+    },
+    {
+      "partner_id": "P8",
+      "sku": "SKU-8",
+      "quantity_kg": 4.5,
+      "category": "snack",
+      "lot_id": "L8"
+    }
+  ],
+  "rejected": {
+    "negative_quantity": [
+      "P3:SKU-3"
+    ],
+    "unknown_category": [
+      "P4:SKU-4"
+    ],
+    "unknown_unit": [
+      "P7:SKU-7"
+    ],
+    "duplicate_replaced": [
+      "P1:SKU-1"
+    ]
+  },
+  "override_applied": [
+    "P8:SKU-8"
+  ]
+}

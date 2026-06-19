@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "method": "github_pull_patch",
+  "files": [
+    "pull.patch",
+    "pull.diff",
+    "github_pull.json"
+  ],
+  "revision": "accd8b1",
+  "source_verifier_available": false,
+  "source_verifier_status": "not_checked",
+  "notes": [
+    "PR patch downloaded, but no obvious test changes were detected."
+  ],
+  "error": ""
+}

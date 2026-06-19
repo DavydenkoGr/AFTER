@@ -1,0 +1,1490 @@
+From cb488477c55fdae442611f39681e6c82b540dec7 Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 9 Nov 2022 17:36:41 +0100
+Subject: [PATCH 01/10] add query_by_embedding_batch
+
+---
+ haystack/document_stores/base.py              |  40 +++-
+ haystack/document_stores/elasticsearch.py     | 194 +++++++++++++++---
+ haystack/document_stores/opensearch.py        | 170 ++++++++++++++-
+ haystack/nodes/retriever/dense.py             |  76 +++----
+ .../nodes/retriever/multimodal/retriever.py   |  19 +-
+ haystack/pipelines/standard_pipelines.py      |  15 +-
+ 6 files changed, 407 insertions(+), 107 deletions(-)
+
+diff --git a/haystack/document_stores/base.py b/haystack/document_stores/base.py
+index 23bc1c04bd..80b7440d78 100644
+--- a/haystack/document_stores/base.py
++++ b/haystack/document_stores/base.py
+@@ -12,7 +12,7 @@
+ 
+ from haystack.schema import Document, Label, MultiLabel
+ from haystack.nodes.base import BaseComponent
+-from haystack.errors import DuplicateDocumentError, DocumentStoreError
++from haystack.errors import DuplicateDocumentError, DocumentStoreError, HaystackError
+ from haystack.nodes.preprocessor import PreProcessor
+ from haystack.document_stores.utils import eval_data_from_json, eval_data_from_jsonl, squad_json_to_jsonl
+ from haystack.utils.labels import aggregate_labels
+@@ -356,6 +356,44 @@ def query_by_embedding(
+     ) -> List[Document]:
+         pass
+ 
++    def query_by_embedding_batch(
++        self,
++        query_embs: List[np.ndarray],
++        filters: Optional[
++            Union[
++                Dict[str, Union[Dict, List, str, int, float, bool]],
++                List[Dict[str, Union[Dict, List, str, int, float, bool]]],
++            ]
++        ] = None,
++        top_k: int = 10,
++        index: Optional[str] = None,
++        return_embedding: Optional[bool] = None,
++        headers: Optional[Dict[str, str]] = None,
++        scale_score: bool = True,
++    ) -> List[List[Document]]:
++        if isinstance(filters, list):
++            if len(filters) != len(query_embs):
++                raise HaystackError(
++                    "Number of filters does not match number of query_embs. Please provide as many filters"
++                    " as query_embs or a single filter that will be applied to each query_emb."
++                )
++        else:
++            filters = [filters] * len(query_embs) if filters is not None else [{}] * len(query_embs)
++        results = []
++        for query_emb, filter in zip(query_embs, filters):
++            results.append(
++                self.query_by_embedding(
++                    query_emb=query_emb,
++                    filters=filter,
++                    top_k=top_k,
++                    index=index,
++                    return_embedding=return_embedding,
++                    headers=headers,
++                    scale_score=scale_score,
++                )
++            )
++        return results
++
+     @abstractmethod
+     def get_label_count(self, index: Optional[str] = None, headers: Optional[Dict[str, str]] = None) -> int:
+         pass
+diff --git a/haystack/document_stores/elasticsearch.py b/haystack/document_stores/elasticsearch.py
+index 1b4f0807fd..25b3e9a646 100644
+--- a/haystack/document_stores/elasticsearch.py
++++ b/haystack/document_stores/elasticsearch.py
+@@ -3,6 +3,7 @@
+ from copy import deepcopy
+ 
+ import numpy as np
++from haystack.errors import DocumentStoreError, HaystackError
+ 
+ try:
+     from elasticsearch import Elasticsearch, RequestsHttpConnection, Connection, Urllib3HttpConnection
+@@ -375,29 +376,7 @@ def query_by_embedding(
+         if not self.embedding_field:
+             raise RuntimeError("Please specify arg `embedding_field` in ElasticsearchDocumentStore()")
+ 
+-        # +1 in similarity to avoid negative numbers (for cosine sim)
+-        body = {"size": top_k, "query": self._get_vector_similarity_query(query_emb, top_k)}
+-        if filters:
+-            filter_ = {"bool": {"filter": LogicalFilterClause.parse(filters).convert_to_elasticsearch()}}
+-            if body["query"]["script_score"]["query"] == {"match_all": {}}:
+-                body["query"]["script_score"]["query"] = filter_
+-            else:
+-                body["query"]["script_score"]["query"]["bool"]["filter"]["bool"]["must"].append(filter_)
+-
+-        excluded_meta_data: Optional[list] = None
+-
+-        if self.excluded_meta_data:
+-            excluded_meta_data = deepcopy(self.excluded_meta_data)
+-
+-            if return_embedding is True and self.embedding_field in excluded_meta_data:
+-                excluded_meta_data.remove(self.embedding_field)
+-            elif return_embedding is False and self.embedding_field not in excluded_meta_data:
+-                excluded_meta_data.append(self.embedding_field)
+-        elif return_embedding is False:
+-            excluded_meta_data = [self.embedding_field]
+-
+-        if excluded_meta_data:
+-            body["_source"] = {"excludes": excluded_meta_data}
++        body = self._construct_dense_query_body(query_emb, filters, top_k, return_embedding)
+ 
+         logger.debug("Retriever query: %s", body)
+         try:
+@@ -426,6 +405,175 @@ def query_by_embedding(
+         ]
+         return documents
+ 
++    def _construct_dense_query_body(
++        self,
++        query_emb: np.ndarray,
++        filters: Optional[Dict[str, Union[Dict, List, str, int, float, bool]]] = None,
++        top_k: int = 10,
++        return_embedding: Optional[bool] = None,
++    ):
++        body = {"size": top_k, "query": self._get_vector_similarity_query(query_emb, top_k)}
++        if filters:
++            filter_ = {"bool": {"filter": LogicalFilterClause.parse(filters).convert_to_elasticsearch()}}
++            if body["query"]["script_score"]["query"] == {"match_all": {}}:
++                body["query"]["script_score"]["query"] = filter_
++            else:
++                body["query"]["script_score"]["query"]["bool"]["filter"]["bool"]["must"].append(filter_)
++
++        excluded_meta_data: Optional[list] = None
++
++        if self.excluded_meta_data:
++            excluded_meta_data = deepcopy(self.excluded_meta_data)
++
++            if return_embedding is True and self.embedding_field in excluded_meta_data:
++                excluded_meta_data.remove(self.embedding_field)
++            elif return_embedding is False and self.embedding_field not in excluded_meta_data:
++                excluded_meta_data.append(self.embedding_field)
++        elif return_embedding is False:
++            excluded_meta_data = [self.embedding_field]
++
++        if excluded_meta_data:
++            body["_source"] = {"excludes": excluded_meta_data}
++        return body
++
++    def query_by_embedding_batch(
++        self,
++        query_embs: List[np.ndarray],
++        filters: Optional[
++            Union[
++                Dict[str, Union[Dict, List, str, int, float, bool]],
++                List[Dict[str, Union[Dict, List, str, int, float, bool]]],
++            ]
++        ] = None,
++        top_k: int = 10,
++        index: Optional[str] = None,
++        return_embedding: Optional[bool] = None,
++        headers: Optional[Dict[str, str]] = None,
++        scale_score: bool = True,
++    ) -> List[List[Document]]:
++        """
++        Find the documents that are most similar to the provided `query_embs` by using a vector similarity metric.
++
++        :param query_embs: Embeddings of the queries (e.g. gathered from DPR)
++        :param filters: Optional filters to narrow down the search space to documents whose metadata fulfill certain
++                        conditions.
++                        Filters are defined as nested dictionaries. The keys of the dictionaries can be a logical
++                        operator (`"$and"`, `"$or"`, `"$not"`), a comparison operator (`"$eq"`, `"$in"`, `"$gt"`,
++                        `"$gte"`, `"$lt"`, `"$lte"`) or a metadata field name.
++                        Logical operator keys take a dictionary of metadata field names and/or logical operators as
++                        value. Metadata field names take a dictionary of comparison operators as value. Comparison
++                        operator keys take a single value or (in case of `"$in"`) a list of values as value.
++                        If no logical operator is provided, `"$and"` is used as default operation. If no comparison
++                        operator is provided, `"$eq"` (or `"$in"` if the comparison value is a list) is used as default
++                        operation.
++
++                            __Example__:
++                            ```python
++                            filters = {
++                                "$and": {
++                                    "type": {"$eq": "article"},
++                                    "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
++                                    "rating": {"$gte": 3},
++                                    "$or": {
++                                        "genre": {"$in": ["economy", "politics"]},
++                                        "publisher": {"$eq": "nytimes"}
++                                    }
++                                }
++                            }
++                            # or simpler using default operators
++                            filters = {
++                                "type": "article",
++                                "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
++                                "rating": {"$gte": 3},
++                                "$or": {
++                                    "genre": ["economy", "politics"],
++                                    "publisher": "nytimes"
++                                }
++                            }
++                            ```
++
++                            To use the same logical operator multiple times on the same level, logical operators take
++                            optionally a list of dictionaries as value.
++
++                            __Example__:
++                            ```python
++                            filters = {
++                                "$or": [
++                                    {
++                                        "$and": {
++                                            "Type": "News Paper",
++                                            "Date": {
++                                                "$lt": "2019-01-01"
++                                            }
++                                        }
++                                    },
++                                    {
++                                        "$and": {
++                                            "Type": "Blog Post",
++                                            "Date": {
++                                                "$gte": "2019-01-01"
++                                            }
++                                        }
++                                    }
++                                ]
++                            }
++                            ```
++        :param top_k: How many documents to return
++        :param index: Index name for storing the docs and metadata
++        :param return_embedding: To return document embedding
++        :param headers: Custom HTTP headers to pass to elasticsearch client (e.g. {'Authorization': 'Basic YWRtaW46cm9vdA=='})
++                Check out https://www.elastic.co/guide/en/elasticsearch/reference/current/http-clients.html for more information.
++        :param scale_score: Whether to scale the similarity score to the unit interval (range of [0,1]).
++                            If true (default) similarity scores (e.g. cosine or dot_product) which naturally have a different value range will be scaled to a range of [0,1], where 1 means extremely relevant.
++                            Otherwise raw similarity scores (e.g. cosine or dot_product) will be used.
++        :return:
++        """
++        if index is None:
++            index = self.index
++
++        if return_embedding is None:
++            return_embedding = self.return_embedding
++
++        if headers is None:
++            headers = {}
++
++        if not self.embedding_field:
++            raise DocumentStoreError("Please set a valid `embedding_field` for OpenSearchDocumentStore")
++
++        if isinstance(filters, list):
++            if len(filters) != len(query_embs):
++                raise HaystackError(
++                    "Number of filters does not match number of query_embs. Please provide as many filters"
++                    " as query_embs or a single filter that will be applied to each query_emb."
++                )
++        else:
++            filters = [filters] * len(query_embs) if filters is not None else [{}] * len(query_embs)
++
++        body = []
++        for query_emb, cur_filters in zip(query_embs, filters):
++            cur_query_body = self._construct_dense_query_body(
++                query_emb=query_emb, filters=cur_filters, top_k=top_k, return_embedding=return_embedding
++            )
++            body.append(headers)
++            body.append(cur_query_body)
++
++        logger.debug("Retriever query: %s", body)
++        responses = self.client.msearch(index=index, body=body)
++
++        all_documents = []
++        cur_documents = []
++        for response in responses["responses"]:
++            cur_result = response["hits"]["hits"]
++            cur_documents = [
++                self._convert_es_hit_to_document(
++                    hit, adapt_score_for_embedding=True, return_embedding=self.return_embedding, scale_score=scale_score
++                )
++                for hit in cur_result
++            ]
++            all_documents.append(cur_documents)
++
++        return all_documents
++
+     def _create_document_index(self, index_name: str, headers: Optional[Dict[str, str]] = None):
+         """
+         Create a new index for storing documents. In case if an index with the name already exists, it ensures that
+diff --git a/haystack/document_stores/opensearch.py b/haystack/document_stores/opensearch.py
+index 39d10702b7..df546f805d 100644
+--- a/haystack/document_stores/opensearch.py
++++ b/haystack/document_stores/opensearch.py
+@@ -18,7 +18,7 @@
+ from haystack.schema import Document
+ from haystack.document_stores.base import get_batches_from_generator
+ from haystack.document_stores.filter_utils import LogicalFilterClause
+-from haystack.errors import DocumentStoreError
++from haystack.errors import DocumentStoreError, HaystackError
+ from haystack.nodes.retriever import DenseRetriever
+ 
+ from .search_engine import SearchEngineDocumentStore, prepare_hosts
+@@ -437,7 +437,28 @@ def query_by_embedding(
+ 
+         if not self.embedding_field:
+             raise DocumentStoreError("Please set a valid `embedding_field` for OpenSearchDocumentStore")
+-        # +1 in similarity to avoid negative numbers (for cosine sim)
++        body = self._construct_dense_query_body(
++            query_emb=query_emb, filters=filters, top_k=top_k, return_embedding=return_embedding
++        )
++
++        logger.debug("Retriever query: %s", body)
++        result = self.client.search(index=index, body=body, request_timeout=300, headers=headers)["hits"]["hits"]
++
++        documents = [
++            self._convert_es_hit_to_document(
++                hit, adapt_score_for_embedding=True, return_embedding=return_embedding, scale_score=scale_score
++            )
++            for hit in result
++        ]
++        return documents
++
++    def _construct_dense_query_body(
++        self,
++        query_emb: np.ndarray,
++        filters: Optional[Dict[str, Union[Dict, List, str, int, float, bool]]] = None,
++        top_k: int = 10,
++        return_embedding: Optional[bool] = None,
++    ):
+         body: Dict[str, Any] = {"size": top_k, "query": self._get_vector_similarity_query(query_emb, top_k)}
+         if filters:
+             filter_ = LogicalFilterClause.parse(filters).convert_to_elasticsearch()
+@@ -448,7 +469,6 @@ def query_by_embedding(
+                 body["query"]["bool"]["filter"] = filter_
+ 
+         excluded_meta_data: Optional[list] = None
+-
+         if self.excluded_meta_data:
+             excluded_meta_data = deepcopy(self.excluded_meta_data)
+ 
+@@ -461,17 +481,145 @@ def query_by_embedding(
+ 
+         if excluded_meta_data:
+             body["_source"] = {"excludes": excluded_meta_data}
++        return body
+ 
+-        logger.debug("Retriever query: %s", body)
+-        result = self.client.search(index=index, body=body, request_timeout=300, headers=headers)["hits"]["hits"]
++    def query_by_embedding_batch(
++        self,
++        query_embs: List[np.ndarray],
++        filters: Optional[
++            Union[
++                Dict[str, Union[Dict, List, str, int, float, bool]],
++                List[Dict[str, Union[Dict, List, str, int, float, bool]]],
++            ]
++        ] = None,
++        top_k: int = 10,
++        index: Optional[str] = None,
++        return_embedding: Optional[bool] = None,
++        headers: Optional[Dict[str, str]] = None,
++        scale_score: bool = True,
++    ) -> List[List[Document]]:
++        """
++        Find the documents that are most similar to the provided `query_embs` by using a vector similarity metric.
+ 
+-        documents = [
+-            self._convert_es_hit_to_document(
+-                hit, adapt_score_for_embedding=True, return_embedding=return_embedding, scale_score=scale_score
++        :param query_embs: Embeddings of the queries (e.g. gathered from DPR)
++        :param filters: Optional filters to narrow down the search space to documents whose metadata fulfill certain
++                        conditions.
++                        Filters are defined as nested dictionaries. The keys of the dictionaries can be a logical
++                        operator (`"$and"`, `"$or"`, `"$not"`), a comparison operator (`"$eq"`, `"$in"`, `"$gt"`,
++                        `"$gte"`, `"$lt"`, `"$lte"`) or a metadata field name.
++                        Logical operator keys take a dictionary of metadata field names and/or logical operators as
++                        value. Metadata field names take a dictionary of comparison operators as value. Comparison
++                        operator keys take a single value or (in case of `"$in"`) a list of values as value.
++                        If no logical operator is provided, `"$and"` is used as default operation. If no comparison
++                        operator is provided, `"$eq"` (or `"$in"` if the comparison value is a list) is used as default
++                        operation.
++
++                            __Example__:
++                            ```python
++                            filters = {
++                                "$and": {
++                                    "type": {"$eq": "article"},
++                                    "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
++                                    "rating": {"$gte": 3},
++                                    "$or": {
++                                        "genre": {"$in": ["economy", "politics"]},
++                                        "publisher": {"$eq": "nytimes"}
++                                    }
++                                }
++                            }
++                            # or simpler using default operators
++                            filters = {
++                                "type": "article",
++                                "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
++                                "rating": {"$gte": 3},
++                                "$or": {
++                                    "genre": ["economy", "politics"],
++                                    "publisher": "nytimes"
++                                }
++                            }
++                            ```
++
++                            To use the same logical operator multiple times on the same level, logical operators take
++                            optionally a list of dictionaries as value.
++
++                            __Example__:
++                            ```python
++                            filters = {
++                                "$or": [
++                                    {
++                                        "$and": {
++                                            "Type": "News Paper",
++                                            "Date": {
++                                                "$lt": "2019-01-01"
++                                            }
++                                        }
++                                    },
++                                    {
++                                        "$and": {
++                                            "Type": "Blog Post",
++                                            "Date": {
++                                                "$gte": "2019-01-01"
++                                            }
++                                        }
++                                    }
++                                ]
++                            }
++                            ```
++        :param top_k: How many documents to return
++        :param index: Index name for storing the docs and metadata
++        :param return_embedding: To return document embedding
++        :param headers: Custom HTTP headers to pass to elasticsearch client (e.g. {'Authorization': 'Basic YWRtaW46cm9vdA=='})
++                Check out https://www.elastic.co/guide/en/elasticsearch/reference/current/http-clients.html for more information.
++        :param scale_score: Whether to scale the similarity score to the unit interval (range of [0,1]).
++                            If true (default) similarity scores (e.g. cosine or dot_product) which naturally have a different value range will be scaled to a range of [0,1], where 1 means extremely relevant.
++                            Otherwise raw similarity scores (e.g. cosine or dot_product) will be used.
++        :return:
++        """
++        if index is None:
++            index = self.index
++
++        if return_embedding is None:
++            return_embedding = self.return_embedding
++
++        if headers is None:
++            headers = {}
++
++        if not self.embedding_field:
++            raise DocumentStoreError("Please set a valid `embedding_field` for OpenSearchDocumentStore")
++
++        if isinstance(filters, list):
++            if len(filters) != len(query_embs):
++                raise HaystackError(
++                    "Number of filters does not match number of query_embs. Please provide as many filters"
++                    " as query_embs or a single filter that will be applied to each query_emb."
++                )
++        else:
++            filters = [filters] * len(query_embs) if filters is not None else [{}] * len(query_embs)
++
++        body = []
++        for query_emb, cur_filters in zip(query_embs, filters):
++            cur_query_body = self._construct_dense_query_body(
++                query_emb=query_emb, filters=cur_filters, top_k=top_k, return_embedding=return_embedding
+             )
+-            for hit in result
+-        ]
+-        return documents
++            body.append(headers)
++            body.append(cur_query_body)
++
++        logger.debug("Retriever query: %s", body)
++        responses = self.client.msearch(index=index, body=body)
++
++        all_documents = []
++        cur_documents = []
++        for response in responses["responses"]:
++            cur_result = response["hits"]["hits"]
++            cur_documents = [
++                self._convert_es_hit_to_document(
++                    hit, adapt_score_for_embedding=True, return_embedding=self.return_embedding, scale_score=scale_score
++                )
++                for hit in cur_result
++            ]
++            all_documents.append(cur_documents)
++
++        return all_documents
+ 
+     def _create_document_index(self, index_name: str, headers: Optional[Dict[str, str]] = None):
+         """
+diff --git a/haystack/nodes/retriever/dense.py b/haystack/nodes/retriever/dense.py
+index d5ca6ef3e3..bba4ff9b36 100644
+--- a/haystack/nodes/retriever/dense.py
++++ b/haystack/nodes/retriever/dense.py
+@@ -463,22 +463,12 @@ def retrieve_batch(
+         if scale_score is None:
+             scale_score = self.scale_score
+ 
+-        documents = []
+         query_embs: List[np.ndarray] = []
+         for batch in self._get_batches(queries=queries, batch_size=batch_size):
+             query_embs.extend(self.embed_queries(queries=batch))
+-        for query_emb, cur_filters in tqdm(
+-            zip(query_embs, filters), total=len(query_embs), disable=not self.progress_bar, desc="Querying"
+-        ):
+-            cur_docs = document_store.query_by_embedding(
+-                query_emb=query_emb,
+-                top_k=top_k,
+-                filters=cur_filters,
+-                index=index,
+-                headers=headers,
+-                scale_score=scale_score,
+-            )
+-            documents.append(cur_docs)
++        documents = document_store.query_by_embedding_batch(
++            query_embs=query_embs, top_k=top_k, filters=filters, index=index, headers=headers, scale_score=scale_score
++        )
+ 
+         return documents
+ 
+@@ -1105,22 +1095,12 @@ def retrieve_batch(
+         if scale_score is None:
+             scale_score = self.scale_score
+ 
+-        documents = []
+         query_embs: List[np.ndarray] = []
+         for batch in self._get_batches(queries=queries, batch_size=batch_size):
+             query_embs.extend(self.embed_queries(queries=batch))
+-        for query_emb, cur_filters in tqdm(
+-            zip(query_embs, filters), total=len(query_embs), disable=not self.progress_bar, desc="Querying"
+-        ):
+-            cur_docs = document_store.query_by_embedding(
+-                query_emb=query_emb,
+-                top_k=top_k,
+-                filters=cur_filters,
+-                index=index,
+-                headers=headers,
+-                scale_score=scale_score,
+-            )
+-            documents.append(cur_docs)
++        documents = document_store.query_by_embedding_batch(
++            query_embs=query_embs, top_k=top_k, filters=filters, index=index, headers=headers, scale_score=scale_score
++        )
+ 
+         return documents
+ 
+@@ -1813,22 +1793,12 @@ def retrieve_batch(
+         if scale_score is None:
+             scale_score = self.scale_score
+ 
+-        documents = []
+         query_embs: List[np.ndarray] = []
+         for batch in self._get_batches(queries=queries, batch_size=batch_size):
+             query_embs.extend(self.embed_queries(queries=batch))
+-        for query_emb, cur_filters in tqdm(
+-            zip(query_embs, filters), total=len(query_embs), disable=not self.progress_bar, desc="Querying"
+-        ):
+-            cur_docs = document_store.query_by_embedding(
+-                query_emb=query_emb,
+-                top_k=top_k,
+-                filters=cur_filters,
+-                index=index,
+-                headers=headers,
+-                scale_score=scale_score,
+-            )
+-            documents.append(cur_docs)
++        documents = document_store.query_by_embedding_batch(
++            query_embs=query_embs, top_k=top_k, filters=filters, index=index, headers=headers, scale_score=scale_score
++        )
+ 
+         return documents
+ 
+@@ -2287,22 +2257,22 @@ def retrieve_batch(
+             for it in range(self.num_iterations):
+                 texts = [self._merge_query_and_context(q, c) for q, c in zip(batch, context_docs)]
+                 query_embs = self.embed_queries(texts)
+-                for idx, emb in enumerate(query_embs):
+-                    cur_docs = document_store.query_by_embedding(
+-                        query_emb=emb,
+-                        top_k=top_k,
+-                        filters=cur_filters,
+-                        index=index,
+-                        headers=headers,
+-                        scale_score=scale_score,
+-                    )
+-                    if it < self.num_iterations - 1:
+-                        # add doc with highest score to context
++                cur_docs_batch = document_store.query_by_embedding_batch(
++                    query_embs=query_embs,
++                    top_k=top_k,
++                    filters=cur_filters,
++                    index=index,
++                    headers=headers,
++                    scale_score=scale_score,
++                )
++                if it < self.num_iterations - 1:
++                    # add doc with highest score to context
++                    for idx, cur_docs in enumerate(cur_docs_batch):
+                         if len(cur_docs) > 0:
+                             context_docs[idx].append(cur_docs[0])
+-                    else:
+-                        # documents in the last iteration are final results
+-                        documents.append(cur_docs)
++                else:
++                    # documents in the last iteration are final results
++                    documents.append(cur_docs_batch)
+             pb.update(len(batch))
+         pb.close()
+ 
+diff --git a/haystack/nodes/retriever/multimodal/retriever.py b/haystack/nodes/retriever/multimodal/retriever.py
+index b507012010..244e19e4b0 100644
+--- a/haystack/nodes/retriever/multimodal/retriever.py
++++ b/haystack/nodes/retriever/multimodal/retriever.py
+@@ -205,18 +205,15 @@ def retrieve_batch(  # type: ignore
+         query_embeddings = self.query_embedder.embed(documents=query_docs, batch_size=batch_size)
+ 
+         # Query documents by embedding (the actual retrieval step)
+-        documents = []
+-        for query_embedding, query_filters in zip(query_embeddings, filters_list):
+-            docs = document_store.query_by_embedding(
+-                query_emb=query_embedding,
+-                top_k=top_k,
+-                filters=query_filters,
+-                index=index,
+-                headers=headers,
+-                scale_score=scale_score,
+-            )
++        documents = document_store.query_by_embedding_batch(
++            query_embs=query_embeddings,  # type: ignore
++            top_k=top_k,
++            filters=filters_list,  # type: ignore
++            index=index,
++            headers=headers,
++            scale_score=scale_score,
++        )
+ 
+-            documents.append(docs)
+         return documents
+ 
+     def embed_documents(self, docs: List[Document]) -> np.ndarray:
+diff --git a/haystack/pipelines/standard_pipelines.py b/haystack/pipelines/standard_pipelines.py
+index 4267eabf27..8bf64e7b11 100644
+--- a/haystack/pipelines/standard_pipelines.py
++++ b/haystack/pipelines/standard_pipelines.py
+@@ -685,17 +685,16 @@ def run(
+         :param top_k: How many documents id to return against single document
+         :param index: Optionally specify the name of index to query the document from. If None, the DocumentStore's default index (self.index) will be used.
+         """
+-        similar_documents: list = []
++        orig_return_embedding = self.document_store.return_embedding
+         self.document_store.return_embedding = True  # type: ignore
+ 
+-        for document in self.document_store.get_documents_by_id(ids=document_ids, index=index):
+-            similar_documents.append(
+-                self.document_store.query_by_embedding(
+-                    query_emb=document.embedding, filters=filters, return_embedding=False, top_k=top_k, index=index
+-                )
+-            )
++        documents = self.document_store.get_documents_by_id(ids=document_ids, index=index)
++        query_embs = [doc.embedding for doc in documents]
++        similar_documents = self.document_store.query_by_embedding_batch(
++            query_embs=query_embs, filters=filters, return_embedding=False, top_k=top_k, index=index
++        )
+ 
+-        self.document_store.return_embedding = False  # type: ignore
++        self.document_store.return_embedding = orig_return_embedding  # type: ignore
+         return similar_documents
+ 
+     def run_batch(  # type: ignore
+
+From 51ec1f847f1fc0db51b1880eb3d58955fa2a5ce1 Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 9 Nov 2022 17:44:25 +0100
+Subject: [PATCH 02/10] fix mypy
+
+---
+ haystack/nodes/retriever/dense.py        | 2 +-
+ haystack/pipelines/standard_pipelines.py | 3 +--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/haystack/nodes/retriever/dense.py b/haystack/nodes/retriever/dense.py
+index bba4ff9b36..3a53c91a8b 100644
+--- a/haystack/nodes/retriever/dense.py
++++ b/haystack/nodes/retriever/dense.py
+@@ -2272,7 +2272,7 @@ def retrieve_batch(
+                             context_docs[idx].append(cur_docs[0])
+                 else:
+                     # documents in the last iteration are final results
+-                    documents.append(cur_docs_batch)
++                    documents.extend(cur_docs_batch)
+             pb.update(len(batch))
+         pb.close()
+ 
+diff --git a/haystack/pipelines/standard_pipelines.py b/haystack/pipelines/standard_pipelines.py
+index 8bf64e7b11..b9b2e3500a 100644
+--- a/haystack/pipelines/standard_pipelines.py
++++ b/haystack/pipelines/standard_pipelines.py
+@@ -685,7 +685,6 @@ def run(
+         :param top_k: How many documents id to return against single document
+         :param index: Optionally specify the name of index to query the document from. If None, the DocumentStore's default index (self.index) will be used.
+         """
+-        orig_return_embedding = self.document_store.return_embedding
+         self.document_store.return_embedding = True  # type: ignore
+ 
+         documents = self.document_store.get_documents_by_id(ids=document_ids, index=index)
+@@ -694,7 +693,7 @@ def run(
+             query_embs=query_embs, filters=filters, return_embedding=False, top_k=top_k, index=index
+         )
+ 
+-        self.document_store.return_embedding = orig_return_embedding  # type: ignore
++        self.document_store.return_embedding = False  # type: ignore
+         return similar_documents
+ 
+     def run_batch(  # type: ignore
+
+From a8b3c6e97a65dcd316bd74761d210ddeac33e819 Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 9 Nov 2022 17:45:45 +0100
+Subject: [PATCH 03/10] fix pylint
+
+---
+ haystack/document_stores/elasticsearch.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/haystack/document_stores/elasticsearch.py b/haystack/document_stores/elasticsearch.py
+index 25b3e9a646..c93ca703da 100644
+--- a/haystack/document_stores/elasticsearch.py
++++ b/haystack/document_stores/elasticsearch.py
+@@ -3,7 +3,6 @@
+ from copy import deepcopy
+ 
+ import numpy as np
+-from haystack.errors import DocumentStoreError, HaystackError
+ 
+ try:
+     from elasticsearch import Elasticsearch, RequestsHttpConnection, Connection, Urllib3HttpConnection
+@@ -14,6 +13,7 @@
+ 
+     _optional_component_not_installed(__name__, "elasticsearch", ie)
+ 
++from haystack.errors import DocumentStoreError, HaystackError
+ from haystack.schema import Document
+ from haystack.document_stores.filter_utils import LogicalFilterClause
+ 
+
+From 442f4aafd504a727a3bd037a15c0870a5820f15a Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 30 Nov 2022 11:49:46 +0100
+Subject: [PATCH 04/10] add test
+
+---
+ test/document_stores/test_memory.py | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/test/document_stores/test_memory.py b/test/document_stores/test_memory.py
+index e5a1d048d6..80a7525e23 100644
+--- a/test/document_stores/test_memory.py
++++ b/test/document_stores/test_memory.py
+@@ -91,3 +91,13 @@ def test_memory_query_batch(self, ds, documents):
+         assert "A Foo Document" in docs[0][0].content
+         assert len(docs[1]) == 5
+         assert "A Bar Document" in docs[1][0].content
++
++    @pytest.mark.integration
++    def test_memory_query_by_embedding_batch(self, ds, documents):
++        ds.write_documents(documents)
++        query_embs = [doc.embedding for doc in documents]
++        docs_batch = ds.query_by_embedding_batch(query_embs=query_embs, top_k=5)
++        assert len(docs_batch) == 9
++        for docs, query_emb in zip(docs_batch, query_embs):
++            assert len(docs) == 5
++            assert docs[0].embedding == query_emb
+
+From cdda0b1f8a0cf8dca43438bc4ab46d5e742bd20c Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 30 Nov 2022 18:26:14 +0100
+Subject: [PATCH 05/10] move query_by_embedding_batch to search_engine
+
+---
+ haystack/document_stores/elasticsearch.py | 138 --------------------
+ haystack/document_stores/opensearch.py    | 138 --------------------
+ haystack/document_stores/search_engine.py | 148 ++++++++++++++++++++++
+ 3 files changed, 148 insertions(+), 276 deletions(-)
+
+diff --git a/haystack/document_stores/elasticsearch.py b/haystack/document_stores/elasticsearch.py
+index 01061857e1..4f783494ff 100644
+--- a/haystack/document_stores/elasticsearch.py
++++ b/haystack/document_stores/elasticsearch.py
+@@ -438,144 +438,6 @@ def _construct_dense_query_body(
+             body["_source"] = {"excludes": excluded_meta_data}
+         return body
+ 
+-    def query_by_embedding_batch(
+-        self,
+-        query_embs: List[np.ndarray],
+-        filters: Optional[
+-            Union[
+-                Dict[str, Union[Dict, List, str, int, float, bool]],
+-                List[Dict[str, Union[Dict, List, str, int, float, bool]]],
+-            ]
+-        ] = None,
+-        top_k: int = 10,
+-        index: Optional[str] = None,
+-        return_embedding: Optional[bool] = None,
+-        headers: Optional[Dict[str, str]] = None,
+-        scale_score: bool = True,
+-    ) -> List[List[Document]]:
+-        """
+-        Find the documents that are most similar to the provided `query_embs` by using a vector similarity metric.
+-
+-        :param query_embs: Embeddings of the queries (e.g. gathered from DPR)
+-        :param filters: Optional filters to narrow down the search space to documents whose metadata fulfill certain
+-                        conditions.
+-                        Filters are defined as nested dictionaries. The keys of the dictionaries can be a logical
+-                        operator (`"$and"`, `"$or"`, `"$not"`), a comparison operator (`"$eq"`, `"$in"`, `"$gt"`,
+-                        `"$gte"`, `"$lt"`, `"$lte"`) or a metadata field name.
+-                        Logical operator keys take a dictionary of metadata field names and/or logical operators as
+-                        value. Metadata field names take a dictionary of comparison operators as value. Comparison
+-                        operator keys take a single value or (in case of `"$in"`) a list of values as value.
+-                        If no logical operator is provided, `"$and"` is used as default operation. If no comparison
+-                        operator is provided, `"$eq"` (or `"$in"` if the comparison value is a list) is used as default
+-                        operation.
+-
+-                            __Example__:
+-                            ```python
+-                            filters = {
+-                                "$and": {
+-                                    "type": {"$eq": "article"},
+-                                    "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
+-                                    "rating": {"$gte": 3},
+-                                    "$or": {
+-                                        "genre": {"$in": ["economy", "politics"]},
+-                                        "publisher": {"$eq": "nytimes"}
+-                                    }
+-                                }
+-                            }
+-                            # or simpler using default operators
+-                            filters = {
+-                                "type": "article",
+-                                "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
+-                                "rating": {"$gte": 3},
+-                                "$or": {
+-                                    "genre": ["economy", "politics"],
+-                                    "publisher": "nytimes"
+-                                }
+-                            }
+-                            ```
+-
+-                            To use the same logical operator multiple times on the same level, logical operators take
+-                            optionally a list of dictionaries as value.
+-
+-                            __Example__:
+-                            ```python
+-                            filters = {
+-                                "$or": [
+-                                    {
+-                                        "$and": {
+-                                            "Type": "News Paper",
+-                                            "Date": {
+-                                                "$lt": "2019-01-01"
+-                                            }
+-                                        }
+-                                    },
+-                                    {
+-                                        "$and": {
+-                                            "Type": "Blog Post",
+-                                            "Date": {
+-                                                "$gte": "2019-01-01"
+-                                            }
+-                                        }
+-                                    }
+-                                ]
+-                            }
+-                            ```
+-        :param top_k: How many documents to return
+-        :param index: Index name for storing the docs and metadata
+-        :param return_embedding: To return document embedding
+-        :param headers: Custom HTTP headers to pass to elasticsearch client (e.g. {'Authorization': 'Basic YWRtaW46cm9vdA=='})
+-                Check out https://www.elastic.co/guide/en/elasticsearch/reference/current/http-clients.html for more information.
+-        :param scale_score: Whether to scale the similarity score to the unit interval (range of [0,1]).
+-                            If true (default) similarity scores (e.g. cosine or dot_product) which naturally have a different value range will be scaled to a range of [0,1], where 1 means extremely relevant.
+-                            Otherwise raw similarity scores (e.g. cosine or dot_product) will be used.
+-        :return:
+-        """
+-        if index is None:
+-            index = self.index
+-
+-        if return_embedding is None:
+-            return_embedding = self.return_embedding
+-
+-        if headers is None:
+-            headers = {}
+-
+-        if not self.embedding_field:
+-            raise DocumentStoreError("Please set a valid `embedding_field` for OpenSearchDocumentStore")
+-
+-        if isinstance(filters, list):
+-            if len(filters) != len(query_embs):
+-                raise HaystackError(
+-                    "Number of filters does not match number of query_embs. Please provide as many filters"
+-                    " as query_embs or a single filter that will be applied to each query_emb."
+-                )
+-        else:
+-            filters = [filters] * len(query_embs) if filters is not None else [{}] * len(query_embs)
+-
+-        body = []
+-        for query_emb, cur_filters in zip(query_embs, filters):
+-            cur_query_body = self._construct_dense_query_body(
+-                query_emb=query_emb, filters=cur_filters, top_k=top_k, return_embedding=return_embedding
+-            )
+-            body.append(headers)
+-            body.append(cur_query_body)
+-
+-        logger.debug("Retriever query: %s", body)
+-        responses = self.client.msearch(index=index, body=body)
+-
+-        all_documents = []
+-        cur_documents = []
+-        for response in responses["responses"]:
+-            cur_result = response["hits"]["hits"]
+-            cur_documents = [
+-                self._convert_es_hit_to_document(
+-                    hit, adapt_score_for_embedding=True, return_embedding=self.return_embedding, scale_score=scale_score
+-                )
+-                for hit in cur_result
+-            ]
+-            all_documents.append(cur_documents)
+-
+-        return all_documents
+-
+     def _create_document_index(self, index_name: str, headers: Optional[Dict[str, str]] = None):
+         """
+         Create a new index for storing documents. In case if an index with the name already exists, it ensures that
+diff --git a/haystack/document_stores/opensearch.py b/haystack/document_stores/opensearch.py
+index f0dd8d7b37..d49f889ad7 100644
+--- a/haystack/document_stores/opensearch.py
++++ b/haystack/document_stores/opensearch.py
+@@ -485,144 +485,6 @@ def _construct_dense_query_body(
+             body["_source"] = {"excludes": excluded_meta_data}
+         return body
+ 
+-    def query_by_embedding_batch(
+-        self,
+-        query_embs: List[np.ndarray],
+-        filters: Optional[
+-            Union[
+-                Dict[str, Union[Dict, List, str, int, float, bool]],
+-                List[Dict[str, Union[Dict, List, str, int, float, bool]]],
+-            ]
+-        ] = None,
+-        top_k: int = 10,
+-        index: Optional[str] = None,
+-        return_embedding: Optional[bool] = None,
+-        headers: Optional[Dict[str, str]] = None,
+-        scale_score: bool = True,
+-    ) -> List[List[Document]]:
+-        """
+-        Find the documents that are most similar to the provided `query_embs` by using a vector similarity metric.
+-
+-        :param query_embs: Embeddings of the queries (e.g. gathered from DPR)
+-        :param filters: Optional filters to narrow down the search space to documents whose metadata fulfill certain
+-                        conditions.
+-                        Filters are defined as nested dictionaries. The keys of the dictionaries can be a logical
+-                        operator (`"$and"`, `"$or"`, `"$not"`), a comparison operator (`"$eq"`, `"$in"`, `"$gt"`,
+-                        `"$gte"`, `"$lt"`, `"$lte"`) or a metadata field name.
+-                        Logical operator keys take a dictionary of metadata field names and/or logical operators as
+-                        value. Metadata field names take a dictionary of comparison operators as value. Comparison
+-                        operator keys take a single value or (in case of `"$in"`) a list of values as value.
+-                        If no logical operator is provided, `"$and"` is used as default operation. If no comparison
+-                        operator is provided, `"$eq"` (or `"$in"` if the comparison value is a list) is used as default
+-                        operation.
+-
+-                            __Example__:
+-                            ```python
+-                            filters = {
+-                                "$and": {
+-                                    "type": {"$eq": "article"},
+-                                    "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
+-                                    "rating": {"$gte": 3},
+-                                    "$or": {
+-                                        "genre": {"$in": ["economy", "politics"]},
+-                                        "publisher": {"$eq": "nytimes"}
+-                                    }
+-                                }
+-                            }
+-                            # or simpler using default operators
+-                            filters = {
+-                                "type": "article",
+-                                "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
+-                                "rating": {"$gte": 3},
+-                                "$or": {
+-                                    "genre": ["economy", "politics"],
+-                                    "publisher": "nytimes"
+-                                }
+-                            }
+-                            ```
+-
+-                            To use the same logical operator multiple times on the same level, logical operators take
+-                            optionally a list of dictionaries as value.
+-
+-                            __Example__:
+-                            ```python
+-                            filters = {
+-                                "$or": [
+-                                    {
+-                                        "$and": {
+-                                            "Type": "News Paper",
+-                                            "Date": {
+-                                                "$lt": "2019-01-01"
+-                                            }
+-                                        }
+-                                    },
+-                                    {
+-                                        "$and": {
+-                                            "Type": "Blog Post",
+-                                            "Date": {
+-                                                "$gte": "2019-01-01"
+-                                            }
+-                                        }
+-                                    }
+-                                ]
+-                            }
+-                            ```
+-        :param top_k: How many documents to return
+-        :param index: Index name for storing the docs and metadata
+-        :param return_embedding: To return document embedding
+-        :param headers: Custom HTTP headers to pass to elasticsearch client (e.g. {'Authorization': 'Basic YWRtaW46cm9vdA=='})
+-                Check out https://www.elastic.co/guide/en/elasticsearch/reference/current/http-clients.html for more information.
+-        :param scale_score: Whether to scale the similarity score to the unit interval (range of [0,1]).
+-                            If true (default) similarity scores (e.g. cosine or dot_product) which naturally have a different value range will be scaled to a range of [0,1], where 1 means extremely relevant.
+-                            Otherwise raw similarity scores (e.g. cosine or dot_product) will be used.
+-        :return:
+-        """
+-        if index is None:
+-            index = self.index
+-
+-        if return_embedding is None:
+-            return_embedding = self.return_embedding
+-
+-        if headers is None:
+-            headers = {}
+-
+-        if not self.embedding_field:
+-            raise DocumentStoreError("Please set a valid `embedding_field` for OpenSearchDocumentStore")
+-
+-        if isinstance(filters, list):
+-            if len(filters) != len(query_embs):
+-                raise HaystackError(
+-                    "Number of filters does not match number of query_embs. Please provide as many filters"
+-                    " as query_embs or a single filter that will be applied to each query_emb."
+-                )
+-        else:
+-            filters = [filters] * len(query_embs) if filters is not None else [{}] * len(query_embs)
+-
+-        body = []
+-        for query_emb, cur_filters in zip(query_embs, filters):
+-            cur_query_body = self._construct_dense_query_body(
+-                query_emb=query_emb, filters=cur_filters, top_k=top_k, return_embedding=return_embedding
+-            )
+-            body.append(headers)
+-            body.append(cur_query_body)
+-
+-        logger.debug("Retriever query: %s", body)
+-        responses = self.client.msearch(index=index, body=body)
+-
+-        all_documents = []
+-        cur_documents = []
+-        for response in responses["responses"]:
+-            cur_result = response["hits"]["hits"]
+-            cur_documents = [
+-                self._convert_es_hit_to_document(
+-                    hit, adapt_score_for_embedding=True, return_embedding=self.return_embedding, scale_score=scale_score
+-                )
+-                for hit in cur_result
+-            ]
+-            all_documents.append(cur_documents)
+-
+-        return all_documents
+-
+     def _create_document_index(self, index_name: str, headers: Optional[Dict[str, str]] = None):
+         """
+         Create a new index for storing documents.
+diff --git a/haystack/document_stores/search_engine.py b/haystack/document_stores/search_engine.py
+index 0c0fb470c8..42ed3469f2 100644
+--- a/haystack/document_stores/search_engine.py
++++ b/haystack/document_stores/search_engine.py
+@@ -1142,6 +1142,154 @@ def _convert_es_hit_to_document(
+             ) from e
+         return document
+ 
++    def query_by_embedding_batch(
++        self,
++        query_embs: List[np.ndarray],
++        filters: Optional[
++            Union[
++                Dict[str, Union[Dict, List, str, int, float, bool]],
++                List[Dict[str, Union[Dict, List, str, int, float, bool]]],
++            ]
++        ] = None,
++        top_k: int = 10,
++        index: Optional[str] = None,
++        return_embedding: Optional[bool] = None,
++        headers: Optional[Dict[str, str]] = None,
++        scale_score: bool = True,
++    ) -> List[List[Document]]:
++        """
++        Find the documents that are most similar to the provided `query_embs` by using a vector similarity metric.
++
++        :param query_embs: Embeddings of the queries (e.g. gathered from DPR)
++        :param filters: Optional filters to narrow down the search space to documents whose metadata fulfill certain
++                        conditions.
++                        Filters are defined as nested dictionaries. The keys of the dictionaries can be a logical
++                        operator (`"$and"`, `"$or"`, `"$not"`), a comparison operator (`"$eq"`, `"$in"`, `"$gt"`,
++                        `"$gte"`, `"$lt"`, `"$lte"`) or a metadata field name.
++                        Logical operator keys take a dictionary of metadata field names and/or logical operators as
++                        value. Metadata field names take a dictionary of comparison operators as value. Comparison
++                        operator keys take a single value or (in case of `"$in"`) a list of values as value.
++                        If no logical operator is provided, `"$and"` is used as default operation. If no comparison
++                        operator is provided, `"$eq"` (or `"$in"` if the comparison value is a list) is used as default
++                        operation.
++
++                            __Example__:
++                            ```python
++                            filters = {
++                                "$and": {
++                                    "type": {"$eq": "article"},
++                                    "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
++                                    "rating": {"$gte": 3},
++                                    "$or": {
++                                        "genre": {"$in": ["economy", "politics"]},
++                                        "publisher": {"$eq": "nytimes"}
++                                    }
++                                }
++                            }
++                            # or simpler using default operators
++                            filters = {
++                                "type": "article",
++                                "date": {"$gte": "2015-01-01", "$lt": "2021-01-01"},
++                                "rating": {"$gte": 3},
++                                "$or": {
++                                    "genre": ["economy", "politics"],
++                                    "publisher": "nytimes"
++                                }
++                            }
++                            ```
++
++                            To use the same logical operator multiple times on the same level, logical operators take
++                            optionally a list of dictionaries as value.
++
++                            __Example__:
++                            ```python
++                            filters = {
++                                "$or": [
++                                    {
++                                        "$and": {
++                                            "Type": "News Paper",
++                                            "Date": {
++                                                "$lt": "2019-01-01"
++                                            }
++                                        }
++                                    },
++                                    {
++                                        "$and": {
++                                            "Type": "Blog Post",
++                                            "Date": {
++                                                "$gte": "2019-01-01"
++                                            }
++                                        }
++                                    }
++                                ]
++                            }
++                            ```
++        :param top_k: How many documents to return
++        :param index: Index name for storing the docs and metadata
++        :param return_embedding: To return document embedding
++        :param headers: Custom HTTP headers to pass to elasticsearch client (e.g. {'Authorization': 'Basic YWRtaW46cm9vdA=='})
++                Check out https://www.elastic.co/guide/en/elasticsearch/reference/current/http-clients.html for more information.
++        :param scale_score: Whether to scale the similarity score to the unit interval (range of [0,1]).
++                            If true (default) similarity scores (e.g. cosine or dot_product) which naturally have a different value range will be scaled to a range of [0,1], where 1 means extremely relevant.
++                            Otherwise raw similarity scores (e.g. cosine or dot_product) will be used.
++        :return:
++        """
++        if index is None:
++            index = self.index
++
++        if return_embedding is None:
++            return_embedding = self.return_embedding
++
++        if headers is None:
++            headers = {}
++
++        if not self.embedding_field:
++            raise DocumentStoreError("Please set a valid `embedding_field` for OpenSearchDocumentStore")
++
++        if isinstance(filters, list):
++            if len(filters) != len(query_embs):
++                raise HaystackError(
++                    "Number of filters does not match number of query_embs. Please provide as many filters"
++                    " as query_embs or a single filter that will be applied to each query_emb."
++                )
++        else:
++            filters = [filters] * len(query_embs) if filters is not None else [{}] * len(query_embs)
++
++        body = []
++        for query_emb, cur_filters in zip(query_embs, filters):
++            cur_query_body = self._construct_dense_query_body(
++                query_emb=query_emb, filters=cur_filters, top_k=top_k, return_embedding=return_embedding
++            )
++            body.append(headers)
++            body.append(cur_query_body)
++
++        logger.debug("Retriever query: %s", body)
++        responses = self.client.msearch(index=index, body=body)
++
++        all_documents = []
++        cur_documents = []
++        for response in responses["responses"]:
++            cur_result = response["hits"]["hits"]
++            cur_documents = [
++                self._convert_es_hit_to_document(
++                    hit, adapt_score_for_embedding=True, return_embedding=self.return_embedding, scale_score=scale_score
++                )
++                for hit in cur_result
++            ]
++            all_documents.append(cur_documents)
++
++        return all_documents
++
++    @abstractmethod
++    def _construct_dense_query_body(
++        self,
++        query_emb: np.ndarray,
++        filters: Optional[Dict[str, Union[Dict, List, str, int, float, bool]]] = None,
++        top_k: int = 10,
++        return_embedding: Optional[bool] = None,
++    ):
++        pass
++
+     def update_embeddings(
+         self,
+         retriever: DenseRetriever,
+
+From e30f3abcb610047966e0361b86be2e47daf8f96e Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 30 Nov 2022 18:50:46 +0100
+Subject: [PATCH 06/10] fix and add tests
+
+---
+ test/document_stores/test_memory.py     |  5 +++--
+ test/document_stores/test_opensearch.py | 21 +++++++++++++++++++++
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/test/document_stores/test_memory.py b/test/document_stores/test_memory.py
+index 80a7525e23..ee686f1fa8 100644
+--- a/test/document_stores/test_memory.py
++++ b/test/document_stores/test_memory.py
+@@ -94,10 +94,11 @@ def test_memory_query_batch(self, ds, documents):
+ 
+     @pytest.mark.integration
+     def test_memory_query_by_embedding_batch(self, ds, documents):
++        documents = [doc for doc in documents if doc.embedding is not None]
+         ds.write_documents(documents)
+         query_embs = [doc.embedding for doc in documents]
+         docs_batch = ds.query_by_embedding_batch(query_embs=query_embs, top_k=5)
+-        assert len(docs_batch) == 9
++        assert len(docs_batch) == 6
+         for docs, query_emb in zip(docs_batch, query_embs):
+             assert len(docs) == 5
+-            assert docs[0].embedding == query_emb
++            assert (docs[0].embedding == query_emb).all()
+diff --git a/test/document_stores/test_opensearch.py b/test/document_stores/test_opensearch.py
+index bdf225ae9e..f1277abea7 100644
+--- a/test/document_stores/test_opensearch.py
++++ b/test/document_stores/test_opensearch.py
+@@ -178,6 +178,20 @@ def test_query_embedding_with_filters(self, ds: OpenSearchDocumentStore, documen
+         )
+         assert len(results) == 3
+ 
++    @pytest.mark.integration
++    @pytest.mark.parametrize("use_ann", [True, False])
++    def test_query_embedding_batch_with_filters(self, ds: OpenSearchDocumentStore, documents, use_ann):
++        ds.embeddings_field_supports_similarity = use_ann
++        ds.write_documents(documents)
++        results = ds.query_by_embedding_batch(
++            query_embs=[np.random.rand(768).astype(np.float32) for _ in range(2)],
++            filters=[{"year": "2020"} for _ in range(2)],
++            top_k=10,
++        )
++        assert len(results) == 2
++        for result in results:
++            assert len(result) == 3
++
+     # Unit tests
+ 
+     @pytest.mark.unit
+@@ -321,6 +335,13 @@ def test_query_by_embedding_excluded_meta_data_return_embedding_false(self, mock
+         _, kwargs = mocked_document_store.client.search.call_args
+         assert kwargs["body"]["_source"] == {"excludes": ["foo", "embedding"]}
+ 
++    @pytest.mark.unit
++    def test_query_by_embedding_batch_uses_msearch(self, mocked_document_store):
++        mocked_document_store.query_by_embedding_batch([self.query_emb for _ in range(10)])
++        # assert the resulting body is consistent with the `excluded_meta_data` value
++        _, kwargs = mocked_document_store.client.msearch.call_args
++        assert len(kwargs["body"]) == 20  # each search has headers and request
++
+     @pytest.mark.unit
+     def test__create_document_index_with_alias(self, mocked_document_store, caplog):
+         mocked_document_store.client.indices.exists_alias.return_value = True
+
+From a2602992a4b6c323df467065896074d0f5496d2a Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 30 Nov 2022 19:04:23 +0100
+Subject: [PATCH 07/10] fix pylint
+
+---
+ haystack/document_stores/elasticsearch.py | 1 -
+ haystack/document_stores/opensearch.py    | 2 +-
+ haystack/document_stores/search_engine.py | 2 ++
+ 3 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/haystack/document_stores/elasticsearch.py b/haystack/document_stores/elasticsearch.py
+index 4f783494ff..28c55ff3a1 100644
+--- a/haystack/document_stores/elasticsearch.py
++++ b/haystack/document_stores/elasticsearch.py
+@@ -13,7 +13,6 @@
+ 
+     _optional_component_not_installed(__name__, "elasticsearch", ie)
+ 
+-from haystack.errors import DocumentStoreError, HaystackError
+ from haystack.schema import Document
+ from haystack.document_stores.filter_utils import LogicalFilterClause
+ 
+diff --git a/haystack/document_stores/opensearch.py b/haystack/document_stores/opensearch.py
+index d49f889ad7..7b51ae700f 100644
+--- a/haystack/document_stores/opensearch.py
++++ b/haystack/document_stores/opensearch.py
+@@ -18,7 +18,7 @@
+ from haystack.schema import Document
+ from haystack.document_stores.base import get_batches_from_generator
+ from haystack.document_stores.filter_utils import LogicalFilterClause
+-from haystack.errors import DocumentStoreError, HaystackError
++from haystack.errors import DocumentStoreError
+ from haystack.nodes.retriever import DenseRetriever
+ 
+ from .search_engine import SearchEngineDocumentStore, prepare_hosts
+diff --git a/haystack/document_stores/search_engine.py b/haystack/document_stores/search_engine.py
+index 42ed3469f2..9779d679c9 100644
+--- a/haystack/document_stores/search_engine.py
++++ b/haystack/document_stores/search_engine.py
+@@ -1,3 +1,5 @@
++# pylint: disable=too-many-public-methods
++
+ from typing import List, Optional, Union, Dict, Any, Generator
+ from abc import abstractmethod
+ import json
+
+From 6c5376501bc137f5d31b65e3ffae0fb2ee2e2f3f Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 7 Dec 2022 17:46:54 +0100
+Subject: [PATCH 08/10] remove Retriever query logs
+
+---
+ haystack/document_stores/search_engine.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/haystack/document_stores/search_engine.py b/haystack/document_stores/search_engine.py
+index 9779d679c9..dfcd9a6b3d 100644
+--- a/haystack/document_stores/search_engine.py
++++ b/haystack/document_stores/search_engine.py
+@@ -875,7 +875,6 @@ def query(
+             all_terms_must_match=all_terms_must_match,
+         )
+ 
+-        logger.debug("Retriever query: %s", body)
+         result = self.client.search(index=index, body=body, headers=headers)["hits"]["hits"]
+ 
+         documents = [
+@@ -1014,7 +1013,6 @@ def query_batch(
+             body.append(headers)
+             body.append(cur_query_body)
+ 
+-        logger.debug("Retriever query: %s", body)
+         responses = self.client.msearch(index=index, body=body)
+ 
+         all_documents = []
+
+From 40fb60dc65bab7f94d1955782963ce068696f7e1 Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 7 Dec 2022 19:27:03 +0100
+Subject: [PATCH 09/10] add test for multimodal batch retrieval
+
+---
+ test/nodes/test_retriever.py | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/test/nodes/test_retriever.py b/test/nodes/test_retriever.py
+index af6e4f1c3f..ce017fd0d2 100644
+--- a/test/nodes/test_retriever.py
++++ b/test/nodes/test_retriever.py
+@@ -809,6 +809,22 @@ def test_multimodal_text_retrieval(text_docs: List[Document]):
+     assert results[0].content == "My name is Christelle and I live in Paris"
+ 
+ 
++@pytest.mark.integration
++def test_multimodal_text_retrieval_batch(text_docs: List[Document]):
++    retriever = MultiModalRetriever(
++        document_store=InMemoryDocumentStore(return_embedding=True),
++        query_embedding_model="sentence-transformers/multi-qa-mpnet-base-dot-v1",
++        document_embedding_models={"text": "sentence-transformers/multi-qa-mpnet-base-dot-v1"},
++    )
++    retriever.document_store.write_documents(text_docs)
++    retriever.document_store.update_embeddings(retriever=retriever)
++
++    results = retriever.retrieve_batch(queries=["Who lives in Paris?", "Who lives in Berlin?", "Who lives in Madrid?"])
++    assert results[0][0].content == "My name is Christelle and I live in Paris"
++    assert results[1][0].content == "My name is Carla and I live in Berlin"
++    assert results[2][0].content == "My name is Camila and I live in Madrid"
++
++
+ @pytest.mark.integration
+ def test_multimodal_table_retrieval(table_docs: List[Document]):
+     retriever = MultiModalRetriever(
+
+From 144766d7bb37ab0ffea8d73fc8be8ccfe9d93fc8 Mon Sep 17 00:00:00 2001
+From: Thomas Stadelmann <thomas.stadelmann@deepset.ai>
+Date: Wed, 7 Dec 2022 19:35:29 +0100
+Subject: [PATCH 10/10] allow for np.ndarray
+
+---
+ haystack/document_stores/base.py                 | 2 +-
+ haystack/document_stores/search_engine.py        | 5 +++--
+ haystack/nodes/retriever/multimodal/retriever.py | 2 +-
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/haystack/document_stores/base.py b/haystack/document_stores/base.py
+index cef9e16824..4e0712cb5e 100644
+--- a/haystack/document_stores/base.py
++++ b/haystack/document_stores/base.py
+@@ -361,7 +361,7 @@ def query_by_embedding(
+ 
+     def query_by_embedding_batch(
+         self,
+-        query_embs: List[np.ndarray],
++        query_embs: Union[List[np.ndarray], np.ndarray],
+         filters: Optional[
+             Union[
+                 Dict[str, Union[Dict, List, str, int, float, bool]],
+diff --git a/haystack/document_stores/search_engine.py b/haystack/document_stores/search_engine.py
+index dfcd9a6b3d..db64dad426 100644
+--- a/haystack/document_stores/search_engine.py
++++ b/haystack/document_stores/search_engine.py
+@@ -1144,7 +1144,7 @@ def _convert_es_hit_to_document(
+ 
+     def query_by_embedding_batch(
+         self,
+-        query_embs: List[np.ndarray],
++        query_embs: Union[List[np.ndarray], np.ndarray],
+         filters: Optional[
+             Union[
+                 Dict[str, Union[Dict, List, str, int, float, bool]],
+@@ -1160,7 +1160,8 @@ def query_by_embedding_batch(
+         """
+         Find the documents that are most similar to the provided `query_embs` by using a vector similarity metric.
+ 
+-        :param query_embs: Embeddings of the queries (e.g. gathered from DPR)
++        :param query_embs: Embeddings of the queries (e.g. gathered from DPR).
++                        Can be a list of one-dimensional numpy arrays or a two-dimensional numpy array.
+         :param filters: Optional filters to narrow down the search space to documents whose metadata fulfill certain
+                         conditions.
+                         Filters are defined as nested dictionaries. The keys of the dictionaries can be a logical
+diff --git a/haystack/nodes/retriever/multimodal/retriever.py b/haystack/nodes/retriever/multimodal/retriever.py
+index d71e6e5936..067a45d4b4 100644
+--- a/haystack/nodes/retriever/multimodal/retriever.py
++++ b/haystack/nodes/retriever/multimodal/retriever.py
+@@ -206,7 +206,7 @@ def retrieve_batch(  # type: ignore
+ 
+         # Query documents by embedding (the actual retrieval step)
+         documents = document_store.query_by_embedding_batch(
+-            query_embs=query_embeddings,  # type: ignore
++            query_embs=query_embeddings,
+             top_k=top_k,
+             filters=filters_list,  # type: ignore
+             index=index,

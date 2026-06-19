@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "receipt-pdf-generator"
+name = "receipt-pdf-generator"
+difficulty = "medium"
+role = "genai"
+skills = ["pdf"]
+tags = ["pdf"]

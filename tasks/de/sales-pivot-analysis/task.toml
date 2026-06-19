@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "sales-pivot-analysis"
+name = "sales-pivot-analysis"
+difficulty = "easy"
+role = "de"
+skills = ["pipelines", "xlsx"]
+tags = ["pipelines", "xlsx"]

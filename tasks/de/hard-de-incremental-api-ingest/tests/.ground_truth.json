@@ -1,0 +1,36 @@
+{
+  "event_ids": [
+    "E1",
+    "E2",
+    "E4",
+    "E7"
+  ],
+  "amount_usd": {
+    "E2": 25.0,
+    "E7": 8.0
+  },
+  "statuses": {
+    "E7": "canceled"
+  },
+  "checkpoint": {
+    "cursor": null,
+    "watermark": "2026-05-10T12:15:00Z"
+  },
+  "skipped": {
+    "deleted": [
+      "E3"
+    ],
+    "too_old": [
+      "E5"
+    ],
+    "wrong_currency": [
+      "E6"
+    ],
+    "deduped": [
+      "E2"
+    ],
+    "retry_replayed": [
+      "page_2"
+    ]
+  }
+}

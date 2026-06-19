@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "ab-test-analysis-report"
+name = "ab-test-analysis-report"
+difficulty = "hard"
+role = "ds"
+skills = ["statistics"]
+tags = ["statistics"]

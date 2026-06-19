@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "owner": "harbor-framework",
+  "repo": "terminal-bench-2",
+  "ref": "main",
+  "path": "llm-inference-batching-scheduler",
+  "method": "git_sparse_checkout",
+  "files": [
+    "environment/Dockerfile",
+    "environment/task_file/input_data/requests_bucket_1.jsonl",
+    "environment/task_file/input_data/requests_bucket_2.jsonl",
+    "environment/task_file/scripts/__init__.py",
+    "environment/task_file/scripts/baseline_packer.py",
+    "environment/task_file/scripts/cost_model.py",
+    "instruction.md",
+    "solution/solve.sh",
+    "task.toml",
+    "tests/__init__.py",
+    "tests/cost_model_for_tests.py",
+    "tests/test.sh",
+    "tests/test_outputs.py"
+  ]
+}

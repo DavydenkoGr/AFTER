@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "method": "github_pull_patch",
+  "files": [
+    "pull.patch",
+    "pull.diff",
+    "github_pull.json"
+  ],
+  "revision": "e0d9ac8",
+  "source_verifier_available": true,
+  "source_verifier_status": "available",
+  "notes": [],
+  "error": ""
+}

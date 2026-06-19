@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "data-profiling-anomaly-detection"
+name = "data-profiling-anomaly-detection"
+difficulty = "medium"
+role = "de"
+skills = ["validation"]
+tags = ["validation"]

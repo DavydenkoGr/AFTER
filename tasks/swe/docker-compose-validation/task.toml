@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "docker-compose-validation"
+name = "docker-compose-validation"
+difficulty = "easy"
+role = "swe"
+skills = ["containers"]
+tags = ["containers"]

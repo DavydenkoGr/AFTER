@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "multi-section-report-filler"
+name = "multi-section-report-filler"
+difficulty = "easy"
+role = "swe"
+skills = ["docx"]
+tags = ["docx"]

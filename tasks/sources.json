@@ -1,0 +1,650 @@
+{
+  "version": 1,
+  "tasks": {
+    "de/sales-pivot-analysis": {
+      "tier": "A",
+      "source": "benchflow-ai/skillsbench",
+      "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/sales-pivot-analysis/instruction.md"
+    },
+    "de/analytical-dataset-building": {
+      "tier": "A",
+      "source": "Authored by the authors",
+      "url": null
+    },
+    "de/incremental-etl-schema-drift": {
+      "tier": "A",
+      "source": "Authored by the authors",
+      "url": null
+    },
+    "de/data-profiling-anomaly-detection": {
+      "tier": "A",
+      "source": "Authored by the authors",
+      "url": null
+    },
+    "de/reconciliation-report-generation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/excel-workbook-creation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/schema-migration-audit": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/etl-migration-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/top-n-products-etl": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/revenue-reconciliation-report": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/csv-to-jsonl-conversion": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/hierarchical-ranking-analysis": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/schema-generator-duckdb": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/fix-pyproject-toml": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/debug-parquet-partitioning": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/expand-contract-migration-orders": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/additive-column-migration": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/jsonl-schema-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/pdf-financial-tables-extraction": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/docker-compose-fix": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/kafka-consumer-lag-analysis": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/kafka-message-deserializer": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/type-coercion-debugging": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "de/csv-to-parquet-deduplication": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/custom-neural-network-lightautoml": {
+      "tier": "A",
+      "source": "Authored by the authors",
+      "url": null
+    },
+    "ds/multi-series-demand-forecasting": {
+      "tier": "A",
+      "source": "Authored by the authors",
+      "url": null
+    },
+    "ds/tabular-neural-network-training": {
+      "tier": "A",
+      "source": "Authored by the authors",
+      "url": null
+    },
+    "ds/inventory-reconciliation-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/feature-importance-extraction": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/feature-importance-chart": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/prompt-injection-classifier": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/customer-churn-feature-engineering": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/regression-residuals-workbook": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/customer-segmentation-workbook": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/pii-redaction-pdf": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/clinical-trial-data-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/sales-report-reconciliation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/feature-engineering-revenue": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/eda-report-presentation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/cross-validation-implementation-tests": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/transaction-velocity-anomaly-report": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/ab-test-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/ols-regression-diagnostics": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "ds/ab-test-analysis-report": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/deepset-ai-haystack-3546-a260299": {
+      "tier": "A",
+      "source": "deepset-ai/haystack",
+      "url": "https://github.com/deepset-ai/haystack/pull/3546.patch"
+    },
+    "genai/deepset-ai-haystack-92-accd8b1": {
+      "tier": "A",
+      "source": "deepset-ai/haystack",
+      "url": "https://github.com/deepset-ai/haystack/pull/92.patch"
+    },
+    "genai/google-quest-challenge": {
+      "tier": "A",
+      "source": "openai/mle-bench",
+      "url": "https://raw.githubusercontent.com/openai/mle-bench/main/mlebench/competitions/google-quest-challenge/description.md"
+    },
+    "genai/llm-inference-batching-scheduler": {
+      "tier": "A",
+      "source": "harbor-framework/terminal-bench-2",
+      "url": "https://raw.githubusercontent.com/harbor-framework/terminal-bench-2/main/llm-inference-batching-scheduler/instruction.md"
+    },
+    "genai/qa-extraction-json": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/prompt-template-generator": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/jsonl-dataset-generator": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/batch-retrieval-system": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/acroform-field-validator": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/prompt-injection-classifier-2": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/pii-audit-pipeline": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/prompt-template-safety-linter": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/retrieval-evaluation-harness": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/redact-sensitive-data": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/receipt-pdf-generator": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/pptx-qa-deck-generator": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/llm-slide-schema-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/docx-sanitization-pdf-redaction": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "genai/invoice-extraction-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/adaptive-cruise-control": {
+      "tier": "A",
+      "source": "benchflow-ai/skillsbench",
+      "url": "https://github.com/benchflow-ai/skillsbench/tree/main/tasks/adaptive-cruise-control"
+    },
+    "infra/docker-compose-fix-3": {
+      "tier": "A",
+      "source": "Authored by the authors",
+      "url": null
+    },
+    "infra/k8s-deployment-diagnosis-fix": {
+      "tier": "A",
+      "source": "Authored by the authors",
+      "url": null
+    },
+    "infra/github-actions-optimization": {
+      "tier": "A",
+      "source": "Authored by the authors",
+      "url": null
+    },
+    "infra/terraform-dependency-graph": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/terraform-ec2-iam-ssm": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/incident-sla-compliance-workbook": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/s3-bucket-logging-configuration": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/dockerfile-migration": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/terraform-cost-estimator-workbook": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/dockerfile-generator": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/formula-audit-tool": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/dockerfile-parameterization": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/prometheus-alerts-migration": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/s3-replication-terraform-module": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/yaml-type-coercion-fix": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/template-filler-with-placeholders": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/nested-table-report-generator": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/edit-pdf": {
+      "tier": "A",
+      "source": "benchflow-ai/skillsbench",
+      "url": "https://github.com/benchflow-ai/skillsbench/tree/main/tasks/edit-pdf"
+    },
+    "pm/reserves-at-risk-calc": {
+      "tier": "A",
+      "source": "benchflow-ai/skillsbench",
+      "url": "https://github.com/benchflow-ai/skillsbench/tree/main/tasks/reserves-at-risk-calc"
+    },
+    "pm/shock-analysis-supply": {
+      "tier": "A",
+      "source": "benchflow-ai/skillsbench",
+      "url": "https://github.com/benchflow-ai/skillsbench/tree/main/tasks/shock-analysis-supply"
+    },
+    "pm/brand-formatting-application": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/acroform-field-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/sprint-velocity-drift-detection": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/employee-report-generation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/release-notes-adjudication": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/reconcile-presentation-to-excel": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/template-merger-pptx": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "pm/template-validation-pdf-fields": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/deepset-ai-haystack-3837-e0d9ac8": {
+      "tier": "A",
+      "source": "deepset-ai/haystack",
+      "url": "https://github.com/deepset-ai/haystack/pull/3837.patch"
+    },
+    "swe/instance-flipt-io-flipt-406f9396ad65696d58865b3a6283109cd4eaf40e": {
+      "tier": "A",
+      "source": "ScaleAI/SWE-bench_Pro",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=ScaleAI%2FSWE-bench_Pro&config=default&split=test&offset=528&length=1"
+    },
+    "swe/mlflow-mlflow-93dab383-test-dependencies-schema-7019486f-lv1": {
+      "tier": "A",
+      "source": "LiberCoders/FeatureBench",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=LiberCoders%2FFeatureBench&config=default&split=full&offset=17&length=1"
+    },
+    "swe/url-slug-generator-tests": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/json-config-migration": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/conditional-section-removal": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/rate-limiter-test-suite": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/leaderboard-query-module": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/find-removed-items": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/billing-module-refactor": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/invoice-reconciliation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/multi-section-report-filler": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/pickle-to-json-migration": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/notification-sender-refactor": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/kubernetes-manifest-generator": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/kubernetes-manifest-repair-3": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/user-registration-validator": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/docker-compose-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "swe/template-filler-validation": {
+      "tier": "B",
+      "source": "Generated via Claude Sonnet 4.6",
+      "url": null
+    },
+    "infra/hard-minio-runtime-config": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "infra/hard-nginx-request-logging": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "genai/hard-mlflow-genai-scorers": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "pm/hard-pptx-reference-formatting": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "pm/hard-pm-vendor-proposal-scorecard": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "genai/hard-genai-hybrid-rag-citations": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "swe/hard-swe-api-version-bridge": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "swe/hard-swe-plugin-query-refactor": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "de/hard-de-incremental-api-ingest": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "de/hard-de-partner-feed-rulebook": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "ds/hard-ds-stratified-experiment-audit": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "ds/hard-ds-paper-claim-leaderboard": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "de/hard-de-schema-contract-migration": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "ds/hard-ds-leakage-resistant-readmission-model": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "genai/hard-genai-prompt-policy-eval-pack": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "infra/hard-terraform-migration": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "pm/hard-pdf-excel-diff": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    },
+    "swe/hard-swe-layered-config-debug": {
+      "tier": "A",
+      "source": "Authored by the authors (hard)",
+      "url": null
+    }
+  }
+}

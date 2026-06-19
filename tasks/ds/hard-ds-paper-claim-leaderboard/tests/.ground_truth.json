@@ -1,0 +1,34 @@
+{
+  "verdicts": {
+    "C1": "supported",
+    "C2": "contradicted",
+    "C3": "not_found",
+    "C4": "contradicted",
+    "C5": "supported"
+  },
+  "leaderboard": [
+    "Gamma",
+    "Alpha",
+    "Beta"
+  ],
+  "scores": {
+    "Gamma": 0.8,
+    "Alpha": 0.776,
+    "Beta": 0.734
+  },
+  "citations": {
+    "C1": [
+      "method_alpha.pdf"
+    ],
+    "C4": [
+      "method_gamma.pdf"
+    ],
+    "C5": [
+      "method_gamma.pdf"
+    ]
+  },
+  "splits": {
+    "C4": "private_validation"
+  },
+  "claim_count": 5
+}

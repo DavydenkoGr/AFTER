@@ -1,0 +1,1 @@
+https://raw.githubusercontent.com/openai/mle-bench/main/mlebench/competitions/google-quest-challenge/description.md

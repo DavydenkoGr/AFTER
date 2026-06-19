@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "docx-sanitization-pdf-redaction"
+name = "docx-sanitization-pdf-redaction"
+difficulty = "hard"
+role = "genai"
+skills = ["docx", "pdf", "pptx"]
+tags = ["docx", "pdf", "pptx"]

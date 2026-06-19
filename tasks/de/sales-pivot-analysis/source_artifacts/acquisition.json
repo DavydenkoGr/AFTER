@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "method": "github_blob",
+  "files": [
+    "source_file/instruction.md",
+    "source_file/instruction.md.url.txt",
+    "github_blob.json"
+  ],
+  "revision": "77b87ea5c0dc20a1127dcc11ac7fd9c52ff98031",
+  "source_verifier_available": false,
+  "source_verifier_status": "not_checked",
+  "notes": [
+    "Downloaded source file does not expose verifier/test artifacts directly."
+  ],
+  "error": ""
+}

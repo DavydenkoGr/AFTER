@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "docker-compose-fix-3"
+name = "docker-compose-fix-3"
+difficulty = "easy"
+role = "infra"
+skills = ["configs"]
+tags = ["configs"]

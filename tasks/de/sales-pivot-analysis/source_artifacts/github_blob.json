@@ -1,0 +1,9 @@
+{
+  "owner": "benchflow-ai",
+  "repo": "skillsbench",
+  "ref": "main",
+  "path": "tasks/sales-pivot-analysis/instruction.md",
+  "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/sales-pivot-analysis/instruction.md",
+  "resolved_revision": "77b87ea5c0dc20a1127dcc11ac7fd9c52ff98031",
+  "content_type": "text/plain; charset=utf-8"
+}

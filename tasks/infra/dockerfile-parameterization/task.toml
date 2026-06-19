@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "dockerfile-parameterization"
+name = "dockerfile-parameterization"
+difficulty = "easy"
+role = "infra"
+skills = ["containers"]
+tags = ["containers"]

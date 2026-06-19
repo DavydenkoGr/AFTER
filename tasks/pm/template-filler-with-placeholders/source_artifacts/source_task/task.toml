@@ -1,0 +1,21 @@
+version = "1.0"
+
+[metadata]
+name = "template-filler-with-placeholders"
+title = "Robust Template Filler with Split Placeholders"
+difficulty = "medium"
+category = "Document Processing"
+tags = ["docx", "template-filling", "xml-manipulation", "file-processing"]
+
+[source]
+origin = "evolution_input_2026-04-24"
+task_id = "template-filler-with-placeholders"
+
+[skills]
+required = ["docx"]
+
+[evaluation]
+timeout_sec = "600"
+test_file = "tests/test_outputs.py"
+grading = "pytest"
+packages = []

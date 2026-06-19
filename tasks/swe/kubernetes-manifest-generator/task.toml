@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "kubernetes-manifest-generator"
+name = "kubernetes-manifest-generator"
+difficulty = "easy"
+role = "swe"
+skills = ["containers"]
+tags = ["containers"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "leaderboard-query-module"
+name = "leaderboard-query-module"
+difficulty = "medium"
+role = "swe"
+skills = ["sql"]
+tags = ["sql"]

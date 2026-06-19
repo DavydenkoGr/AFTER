@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "yaml-type-coercion-fix"
+name = "yaml-type-coercion-fix"
+difficulty = "hard"
+role = "infra"
+skills = ["configs", "debugging"]
+tags = ["configs", "debugging"]

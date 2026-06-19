@@ -1,0 +1,7 @@
+[
+  "tests/genai/optimize/test_optimize.py",
+  "tests/projects/test_databricks.py",
+  "tests/test_runs.py",
+  "tests/models/test_auth_policy.py",
+  "tests/tracing/test_trace_manager.py"
+]

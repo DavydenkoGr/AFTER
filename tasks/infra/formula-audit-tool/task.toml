@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "formula-audit-tool"
+name = "formula-audit-tool"
+difficulty = "easy"
+role = "infra"
+skills = ["xlsx", "configs"]
+tags = ["xlsx", "configs"]

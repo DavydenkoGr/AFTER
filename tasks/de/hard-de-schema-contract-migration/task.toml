@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-de-schema-contract-migration"
+name = "SQLite schema contract migration"
+difficulty = "extra-hard"
+role = "de"
+skills = ["sql", "migrations", "validation"]
+tags = ["sql", "migrations", "validation"]

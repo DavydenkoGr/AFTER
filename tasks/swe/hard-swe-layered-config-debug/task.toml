@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-swe-layered-config-debug"
+name = "Layered config precedence debug"
+difficulty = "extra-hard"
+role = "swe"
+skills = ["debugging", "configs", "validation"]
+tags = ["debugging", "configs", "validation"]

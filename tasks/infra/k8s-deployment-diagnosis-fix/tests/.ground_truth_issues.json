@@ -1,0 +1,45 @@
+{
+  "n_issues": 5,
+  "issues": [
+    {
+      "id": 1,
+      "manifest": "service.yaml",
+      "field": "spec.selector.app",
+      "symptom": "Service cannot find pods \u2014 MissingEndpoints warning",
+      "root_cause": "Service selector 'app: ml-api' does not match Deployment label 'app: ml-service'",
+      "fix": "Change service selector to 'app: ml-service' to match Deployment labels"
+    },
+    {
+      "id": 2,
+      "manifest": "deployment.yaml",
+      "field": "spec.template.spec.containers[0].resources.limits.memory",
+      "symptom": "Containers crash with OOMKilled (exit code 137)",
+      "root_cause": "Memory limit 128Mi is too low \u2014 model alone needs ~450Mi",
+      "fix": "Increase memory limit to at least 512Mi (and request to 256Mi)"
+    },
+    {
+      "id": 3,
+      "manifest": "deployment.yaml",
+      "field": "spec.template.spec.containers[0].volumeMounts[0].mountPath",
+      "symptom": "FileNotFoundError: /app/config/settings.yaml not found",
+      "root_cause": "ConfigMap mounted at /etc/config but app reads from /app/config",
+      "fix": "Change volumeMount mountPath from /etc/config to /app/config"
+    },
+    {
+      "id": 4,
+      "manifest": "ingress.yaml",
+      "field": "spec.rules[0].http.paths[0].pathType",
+      "symptom": "Ingress regex path /api/v1(.*) not working with pathType Prefix",
+      "root_cause": "pathType 'Prefix' ignores regex \u2014 must use 'ImplementationSpecific' for nginx regex",
+      "fix": "Change pathType from 'Prefix' to 'ImplementationSpecific'"
+    },
+    {
+      "id": 5,
+      "manifest": "hpa.yaml",
+      "field": "spec.metrics[0].resource.name",
+      "symptom": "HPA reports CPU at 10% \u2014 no scaling triggered while app is OOM",
+      "root_cause": "HPA scales on CPU but app is memory-bound (CPU 10%, Memory 95%)",
+      "fix": "Change HPA metric from cpu to memory (or add memory metric)"
+    }
+  ]
+}

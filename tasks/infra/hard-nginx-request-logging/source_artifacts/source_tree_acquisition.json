@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "owner": "harbor-framework",
+  "repo": "terminal-bench-2",
+  "ref": "main",
+  "path": "nginx-request-logging",
+  "method": "git_sparse_checkout",
+  "files": [
+    "environment/Dockerfile",
+    "instruction.md",
+    "solution/solve.sh",
+    "task.toml",
+    "tests/test.sh",
+    "tests/test_outputs.py"
+  ]
+}

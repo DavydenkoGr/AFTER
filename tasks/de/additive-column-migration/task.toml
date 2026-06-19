@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "additive-column-migration"
+name = "additive-column-migration"
+difficulty = "hard"
+role = "de"
+skills = ["migrations"]
+tags = ["migrations"]

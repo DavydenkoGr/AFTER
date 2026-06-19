@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "method": "github_blob",
+  "files": [
+    "source_file/task.yaml",
+    "source_file/task.yaml.url.txt",
+    "github_blob.json"
+  ],
+  "revision": "9bbe3f0de632299faa9102b282ebc9ea4a516d67",
+  "source_verifier_available": true,
+  "source_verifier_status": "available",
+  "notes": [],
+  "error": ""
+}

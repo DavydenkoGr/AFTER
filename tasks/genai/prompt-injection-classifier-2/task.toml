@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "prompt-injection-classifier-2"
+name = "prompt-injection-classifier-2"
+difficulty = "easy"
+role = "genai"
+skills = ["factchecking"]
+tags = ["factchecking"]

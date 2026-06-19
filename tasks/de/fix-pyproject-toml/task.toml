@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "fix-pyproject-toml"
+name = "fix-pyproject-toml"
+difficulty = "easy"
+role = "de"
+skills = ["configs"]
+tags = ["configs"]

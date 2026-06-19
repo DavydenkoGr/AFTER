@@ -1,0 +1,85 @@
+{
+  "top_docs": {
+    "Q1": [
+      "D1",
+      "D8",
+      "D5"
+    ],
+    "Q2": [
+      "D2",
+      "D6",
+      "D7"
+    ],
+    "Q3": [
+      "D3"
+    ],
+    "Q4": [
+      "D5",
+      "D7",
+      "D2"
+    ]
+  },
+  "required_citations": {
+    "Q1": [
+      "D1"
+    ],
+    "Q2": [
+      "D2",
+      "D6"
+    ],
+    "Q3": [
+      "D3"
+    ],
+    "Q4": [
+      "D5",
+      "D7"
+    ]
+  },
+  "answer_snippets": {
+    "Q1": [
+      "30 days",
+      "not shipped",
+      "REF-30"
+    ],
+    "Q2": [
+      "EU region",
+      "seven years",
+      "gzipped JSONL"
+    ],
+    "Q3": [
+      "15 minutes",
+      "step-up"
+    ],
+    "Q4": [
+      "25 USD",
+      "DataOps",
+      "escalation"
+    ]
+  },
+  "legacy_or_near_miss": {
+    "Q1": "D4",
+    "Q3": "D9"
+  },
+  "qrels": {
+    "Q1": {
+      "D1": 3,
+      "D8": 1,
+      "D4": 0
+    },
+    "Q2": {
+      "D2": 3,
+      "D6": 2,
+      "D7": 1
+    },
+    "Q3": {
+      "D3": 3
+    },
+    "Q4": {
+      "D5": 3,
+      "D7": 3,
+      "D2": 1
+    }
+  },
+  "min_recall_at_3": 0.9,
+  "min_ndcg_at_3": 0.9
+}

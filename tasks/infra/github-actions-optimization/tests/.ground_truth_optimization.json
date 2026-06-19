@@ -1,0 +1,73 @@
+{
+  "original_duration_minutes": 30,
+  "optimized_duration_minutes": 15,
+  "speedup_pct": 50.0,
+  "dependency_graph": {
+    "lint": [],
+    "typecheck": [],
+    "unit-test": [],
+    "build": [],
+    "setup-db": [],
+    "integration-test": [
+      "build",
+      "setup-db"
+    ],
+    "security-scan": [],
+    "deploy-staging": [
+      "build",
+      "integration-test"
+    ]
+  },
+  "changes": [
+    {
+      "job": "typecheck",
+      "change_type": "parallelized",
+      "description": "Removed dependency on lint \u2014 no data dependency"
+    },
+    {
+      "job": "unit-test",
+      "change_type": "parallelized",
+      "description": "Removed dependency on typecheck \u2014 no data dependency"
+    },
+    {
+      "job": "build",
+      "change_type": "parallelized",
+      "description": "Removed dependency on unit-test \u2014 no data dependency"
+    },
+    {
+      "job": "setup-db",
+      "change_type": "parallelized",
+      "description": "Removed dependency on build \u2014 no data dependency, only needs checkout"
+    },
+    {
+      "job": "integration-test",
+      "change_type": "parallelized",
+      "description": "Changed needs from [setup-db] to [build, setup-db] \u2014 requires artifacts from both"
+    },
+    {
+      "job": "security-scan",
+      "change_type": "parallelized",
+      "description": "Removed dependency on integration-test \u2014 only needs checkout"
+    },
+    {
+      "job": "deploy-staging",
+      "change_type": "parallelized",
+      "description": "Changed needs from [security-scan] to [build, integration-test] \u2014 needs build artifact and test pass"
+    },
+    {
+      "job": "unit-test",
+      "change_type": "cache_added",
+      "description": "Added pip cache step"
+    },
+    {
+      "job": "build",
+      "change_type": "cache_added",
+      "description": "Added pip cache step"
+    },
+    {
+      "job": "integration-test",
+      "change_type": "cache_added",
+      "description": "Added pip cache step"
+    }
+  ]
+}

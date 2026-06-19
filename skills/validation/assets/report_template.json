@@ -1,0 +1,11 @@
+{
+  "total_rows": 1000,
+  "clean_rows": 935,
+  "violation_count": 65,
+  "violation_by_column": {
+    "amount": 25,
+    "currency": 15,
+    "category": 15,
+    "transaction_id": 10
+  }
+}

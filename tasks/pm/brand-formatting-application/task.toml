@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "brand-formatting-application"
+name = "brand-formatting-application"
+difficulty = "medium"
+role = "pm"
+skills = ["pptx"]
+tags = ["pptx"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "regression-residuals-workbook"
+name = "regression-residuals-workbook"
+difficulty = "easy"
+role = "ds"
+skills = ["xlsx"]
+tags = ["xlsx"]

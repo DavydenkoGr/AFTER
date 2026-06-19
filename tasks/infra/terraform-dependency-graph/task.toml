@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "terraform-dependency-graph"
+name = "terraform-dependency-graph"
+difficulty = "hard"
+role = "infra"
+skills = ["pipelines"]
+tags = ["pipelines"]

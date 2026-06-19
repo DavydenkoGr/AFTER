@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "reconciliation-report-generation"
+name = "reconciliation-report-generation"
+difficulty = "hard"
+role = "de"
+skills = ["statistics"]
+tags = ["statistics"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "expand-contract-migration-orders"
+name = "expand-contract-migration-orders"
+difficulty = "medium"
+role = "de"
+skills = ["migrations"]
+tags = ["migrations"]

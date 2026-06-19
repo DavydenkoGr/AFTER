@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "jsonl-schema-validation"
+name = "jsonl-schema-validation"
+difficulty = "easy"
+role = "de"
+skills = ["api", "validation"]
+tags = ["api", "validation"]

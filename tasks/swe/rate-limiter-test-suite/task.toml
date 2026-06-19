@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "rate-limiter-test-suite"
+name = "rate-limiter-test-suite"
+difficulty = "easy"
+role = "swe"
+skills = ["testing"]
+tags = ["testing"]

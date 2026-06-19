@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "shock-analysis-supply"
+name = "shock-analysis-supply"
+difficulty = "easy"
+role = "pm"
+skills = ["xlsx"]
+tags = ["xlsx"]

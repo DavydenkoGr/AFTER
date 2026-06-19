@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "invoice-extraction-validation"
+name = "invoice-extraction-validation"
+difficulty = "easy"
+role = "genai"
+skills = ["prompting"]
+tags = ["prompting"]

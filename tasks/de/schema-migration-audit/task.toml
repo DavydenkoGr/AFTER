@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "schema-migration-audit"
+name = "schema-migration-audit"
+difficulty = "easy"
+role = "de"
+skills = ["xlsx"]
+tags = ["xlsx"]

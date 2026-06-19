@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-genai-hybrid-rag-citations"
+name = "Hybrid RAG rankings with grounded citations"
+difficulty = "extra-hard"
+role = "genai"
+skills = ["rag", "factchecking", "evaluation"]
+tags = ["rag", "factchecking", "evaluation"]

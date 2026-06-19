@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "owner": "benchflow-ai",
+  "repo": "skillsbench",
+  "ref": "main",
+  "path": "tasks/sales-pivot-analysis",
+  "method": "git_sparse_checkout",
+  "files": [
+    "environment/Dockerfile",
+    "environment/income.xlsx",
+    "environment/population.pdf",
+    "environment/skills/pdf/SKILL.md",
+    "environment/skills/xlsx/SKILL.md",
+    "instruction.md",
+    "solution/solve.sh",
+    "task.toml",
+    "tests/test.sh",
+    "tests/test_outputs.py"
+  ]
+}

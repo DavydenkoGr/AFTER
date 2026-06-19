@@ -1,0 +1,21 @@
+{
+  "excluded_users": [
+    "U005",
+    "U010",
+    "U077",
+    "U088",
+    "U095"
+  ],
+  "assignment_conflicts": [
+    "U010",
+    "U095"
+  ],
+  "srm_flag": true,
+  "treatment_share": 0.4435,
+  "segment_lift": {
+    "new": 0.1058,
+    "returning": -0.0413
+  },
+  "stratified_lift": 0.0396,
+  "cuped_adjusted_lift": 0.0391
+}

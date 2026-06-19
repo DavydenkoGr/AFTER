@@ -1,0 +1,63 @@
+{
+  "u_viewer": {
+    "tasks": [
+      "T1",
+      "T3",
+      "T4"
+    ],
+    "documents": [
+      "D1",
+      "D2"
+    ],
+    "events": [
+      "A1",
+      "A2"
+    ]
+  },
+  "u_admin": {
+    "tasks": [
+      "T1",
+      "T2",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "documents": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5"
+    ],
+    "events": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ]
+  },
+  "u_ext": {
+    "tasks": [
+      "T1",
+      "T4"
+    ],
+    "documents": [
+      "D1"
+    ],
+    "events": [
+      "A1"
+    ]
+  },
+  "u_suspended": {
+    "tasks": [
+      "T1",
+      "T4"
+    ],
+    "documents": [
+      "D1"
+    ],
+    "events": [
+      "A1"
+    ]
+  }
+}

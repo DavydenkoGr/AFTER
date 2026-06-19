@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "deepset-ai-haystack-92-accd8b1"
+name = "Compute retrieval and reader evaluation metrics for QA pipelines"
+difficulty = "medium"
+role = "genai"
+skills = ["evaluation", "rag"]
+tags = ["evaluation", "rag"]

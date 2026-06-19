@@ -1,0 +1,36 @@
+{
+  "prod_daily": {
+    "backend": "warehouse",
+    "timeout_seconds": 120,
+    "retries": 3,
+    "format": "parquet",
+    "bucket": "prod-exports",
+    "compression": "gzip",
+    "partition_by": "event_date",
+    "notify": [
+      "scheduler",
+      "ops-oncall",
+      "data-platform"
+    ]
+  },
+  "prod_audit": {
+    "backend": "s3",
+    "timeout_seconds": 90,
+    "retries": 3,
+    "format": "json",
+    "bucket": "prod-exports",
+    "compression": "gzip",
+    "notify": [
+      "scheduler",
+      "ops-oncall",
+      "compliance"
+    ],
+    "include_request_id": true
+  },
+  "invalid_error": "invalid format",
+  "precedence": [
+    "default",
+    "environment",
+    "job"
+  ]
+}

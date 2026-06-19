@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "retrieval-evaluation-harness"
+name = "retrieval-evaluation-harness"
+difficulty = "medium"
+role = "genai"
+skills = ["rag"]
+tags = ["rag"]

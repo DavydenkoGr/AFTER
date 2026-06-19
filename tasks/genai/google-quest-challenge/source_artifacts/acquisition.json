@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "method": "github_blob",
+  "files": [
+    "source_file/description.md",
+    "source_file/description.md.url.txt",
+    "github_blob.json"
+  ],
+  "revision": "507f92e1138bb6e40dac5c6ee7a6758e6424bf97",
+  "source_verifier_available": true,
+  "source_verifier_status": "available",
+  "notes": [],
+  "error": ""
+}

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "debug-parquet-partitioning"
+name = "debug-parquet-partitioning"
+difficulty = "medium"
+role = "de"
+skills = ["debugging"]
+tags = ["debugging"]

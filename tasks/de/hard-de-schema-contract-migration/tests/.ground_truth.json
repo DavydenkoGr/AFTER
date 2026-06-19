@@ -1,0 +1,29 @@
+{
+  "dim_customer_count": 3,
+  "fact_order_count": 4,
+  "paid_revenue": {
+    "DE": 50.0,
+    "US": 42.0
+  },
+  "shipped_count": 2,
+  "fallback_email": "unknown@example.invalid",
+  "normalized_countries": {
+    "C1": "US",
+    "C2": "DE",
+    "C3": "FR"
+  },
+  "net_amounts": {
+    "O1": 12.0,
+    "O2": 50.0,
+    "O3": 0.0,
+    "O4": 30.0
+  },
+  "statuses": {
+    "O2": "paid",
+    "O3": "canceled"
+  },
+  "latest_carriers": {
+    "O1": "UPS",
+    "O2": "DHL-EXPRESS"
+  }
+}

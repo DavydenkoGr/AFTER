@@ -1,0 +1,9 @@
+{
+  "owner": "openai",
+  "repo": "mle-bench",
+  "ref": "main",
+  "path": "mlebench/competitions/google-quest-challenge/description.md",
+  "raw_url": "https://raw.githubusercontent.com/openai/mle-bench/main/mlebench/competitions/google-quest-challenge/description.md",
+  "resolved_revision": "507f92e1138bb6e40dac5c6ee7a6758e6424bf97",
+  "content_type": "text/plain; charset=utf-8"
+}

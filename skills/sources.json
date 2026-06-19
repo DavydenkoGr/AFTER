@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "skills": {
+    "pdf": {
+      "primary": {
+        "path": "skills/pdf/SKILL.md",
+        "lines": 129
+      },
+      "handcraft": {
+        "path": "skills/pdf/SKILL_HANDCRAFT.md",
+        "lines": 294,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/financial-modeling-qa/environment/skills/pdf/SKILL.md"
+      }
+    },
+    "xlsx": {
+      "primary": {
+        "path": "skills/xlsx/SKILL.md",
+        "lines": 117
+      },
+      "handcraft": {
+        "path": "skills/xlsx/SKILL_HANDCRAFT.md",
+        "lines": 288,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/financial-modeling-qa/environment/skills/xlsx/SKILL.md"
+      }
+    },
+    "docx": {
+      "primary": {
+        "path": "skills/docx/SKILL.md",
+        "lines": 288
+      },
+      "handcraft": {
+        "path": "skills/docx/SKILL_HANDCRAFT.md",
+        "lines": 273,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/offer-letter-generator/environment/skills/docx/SKILL.md"
+      }
+    },
+    "pptx": {
+      "primary": {
+        "path": "skills/pptx/SKILL.md",
+        "lines": 94
+      },
+      "handcraft": {
+        "path": "skills/pptx/SKILL_HANDCRAFT.md",
+        "lines": 456,
+        "source": "claude-office-skills/skills",
+        "raw_url": "https://raw.githubusercontent.com/claude-office-skills/skills/main/pptx-manipulation/SKILL.md"
+      }
+    },
+    "sql": {
+      "primary": {
+        "path": "skills/sql/SKILL.md",
+        "lines": 182
+      },
+      "handcraft": {
+        "path": "skills/sql/SKILL_HANDCRAFT.md",
+        "lines": 171,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/civ6-adjacency-optimizer/environment/skills/sqlite-map-parser/SKILL.md"
+      }
+    },
+    "validation": {
+      "primary": {
+        "path": "skills/validation/SKILL.md",
+        "lines": 148
+      },
+      "handcraft": {
+        "path": "skills/validation/SKILL_HANDCRAFT.md",
+        "lines": 43,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/dynamic-object-aware-egomotion/environment/skills/output-validation/SKILL.md"
+      }
+    },
+    "pipelines": {
+      "primary": {
+        "path": "skills/pipelines/SKILL.md",
+        "lines": 121
+      },
+      "handcraft": {
+        "path": "skills/pipelines/SKILL_HANDCRAFT.md",
+        "lines": 498,
+        "source": "claude-office-skills/skills",
+        "raw_url": "https://raw.githubusercontent.com/claude-office-skills/skills/main/data-pipeline/SKILL.md"
+      }
+    },
+    "configs": {
+      "primary": {
+        "path": "skills/configs/SKILL.md",
+        "lines": 134
+      },
+      "handcraft": {
+        "path": "skills/configs/SKILL_HANDCRAFT.md",
+        "lines": 80,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/adaptive-cruise-control/environment/skills/yaml-config/SKILL.md"
+      }
+    },
+    "statistics": {
+      "primary": {
+        "path": "skills/statistics/SKILL.md",
+        "lines": 185
+      },
+      "handcraft": {
+        "path": "skills/statistics/SKILL_HANDCRAFT.md",
+        "lines": 477,
+        "source": "omicverse/omicverse",
+        "raw_url": "https://raw.githubusercontent.com/omicverse/omicverse/master/.claude/skills/data-stats-analysis/SKILL.md"
+      }
+    },
+    "transactions": {
+      "primary": {
+        "path": "skills/transactions/SKILL.md",
+        "lines": 241
+      },
+      "handcraft": {
+        "path": "skills/transactions/SKILL_HANDCRAFT.md",
+        "lines": 98,
+        "source": "liangdabiao/claude-data-analysis-ultra-main",
+        "raw_url": "https://raw.githubusercontent.com/liangdabiao/claude-data-analysis-ultra-main/main/.claude/skills/rfm-customer-segmentation/SKILL.md"
+      }
+    },
+    "factchecking": {
+      "primary": {
+        "path": "skills/factchecking/SKILL.md",
+        "lines": 169
+      },
+      "handcraft": {
+        "path": "skills/factchecking/SKILL_HANDCRAFT.md",
+        "lines": 251,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/enterprise-information-search/environment/skills/enterprise-artifact-search/SKILL.md"
+      }
+    },
+    "model_training": {
+      "primary": {
+        "path": "skills/model_training/SKILL.md",
+        "lines": 127
+      },
+      "handcraft": {
+        "path": "skills/model_training/SKILL_HANDCRAFT.md",
+        "lines": 112,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks_excluded/mhc-layer-impl/environment/skills/nanogpt-training/SKILL.md"
+      }
+    },
+    "rag": {
+      "primary": {
+        "path": "skills/rag/SKILL.md",
+        "lines": 139
+      },
+      "handcraft": {
+        "path": "skills/rag/SKILL_HANDCRAFT.md",
+        "lines": 219,
+        "source": "Orchestra-Research/AI-Research-SKILLs",
+        "raw_url": "https://raw.githubusercontent.com/Orchestra-Research/AI-Research-SKILLs/main/15-rag/faiss/SKILL.md"
+      }
+    },
+    "prompting": {
+      "primary": {
+        "path": "skills/prompting/SKILL.md",
+        "lines": 159
+      },
+      "handcraft": {
+        "path": "skills/prompting/SKILL_HANDCRAFT.md",
+        "lines": 182,
+        "source": "sickn33/antigravity-awesome-skills",
+        "raw_url": "https://raw.githubusercontent.com/sickn33/antigravity-awesome-skills/main/skills/prompt-engineering/SKILL.md"
+      }
+    },
+    "evaluation": {
+      "primary": {
+        "path": "skills/evaluation/SKILL.md",
+        "lines": 112
+      },
+      "handcraft": {
+        "path": "skills/evaluation/SKILL_HANDCRAFT.md",
+        "lines": 1000,
+        "source": "cosmix/loom",
+        "raw_url": "https://raw.githubusercontent.com/cosmix/loom/main/skills/loom-model-evaluation/SKILL.md"
+      }
+    },
+    "containers": {
+      "primary": {
+        "path": "skills/containers/SKILL.md",
+        "lines": 266
+      },
+      "handcraft": {
+        "path": "skills/containers/SKILL_HANDCRAFT.md",
+        "lines": 46,
+        "source": "github/awesome-copilot",
+        "raw_url": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/multi-stage-dockerfile/SKILL.md"
+      }
+    },
+    "terraform": {
+      "primary": {
+        "path": "skills/terraform/SKILL.md",
+        "lines": 394
+      },
+      "handcraft": {
+        "path": "skills/terraform/SKILL_HANDCRAFT.md",
+        "lines": 314,
+        "source": "hashicorp/agent-skills",
+        "raw_url": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/terraform/code-generation/skills/terraform-style-guide/SKILL.md"
+      }
+    },
+    "debugging": {
+      "primary": {
+        "path": "skills/debugging/SKILL.md",
+        "lines": 97
+      },
+      "handcraft": {
+        "path": "skills/debugging/SKILL_HANDCRAFT.md",
+        "lines": 478,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/setup-fuzzing-py/environment/skills/fuzzing-python/SKILL.md"
+      }
+    },
+    "api": {
+      "primary": {
+        "path": "skills/api/SKILL.md",
+        "lines": 147
+      },
+      "handcraft": {
+        "path": "skills/api/SKILL_HANDCRAFT.md",
+        "lines": 129,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/earthquake-phase-association/environment/skills/obspy-data-api/SKILL.md"
+      }
+    },
+    "testing": {
+      "primary": {
+        "path": "skills/testing/SKILL.md",
+        "lines": 222
+      },
+      "handcraft": {
+        "path": "skills/testing/SKILL_HANDCRAFT.md",
+        "lines": 220,
+        "source": "SkillsBench",
+        "raw_url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/main/tasks/fix-build-agentops/environment/skills/testing-python/SKILL.md"
+      }
+    },
+    "refactoring": {
+      "primary": {
+        "path": "skills/refactoring/SKILL.md",
+        "lines": 173
+      },
+      "handcraft": {
+        "path": "skills/refactoring/SKILL_HANDCRAFT.md",
+        "lines": 71,
+        "source": "mattpocock/skills",
+        "raw_url": "https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/improve-codebase-architecture/SKILL.md"
+      }
+    },
+    "migrations": {
+      "primary": {
+        "path": "skills/migrations/SKILL.md",
+        "lines": 117
+      },
+      "handcraft": {
+        "path": "skills/migrations/SKILL_HANDCRAFT.md",
+        "lines": 209,
+        "source": "Microck/ordinary-claude-skills",
+        "raw_url": "https://raw.githubusercontent.com/Microck/ordinary-claude-skills/main/skills_categorized/database-tools/backend-migration-standards/SKILL.md"
+      }
+    }
+  }
+}

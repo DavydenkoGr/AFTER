@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "template-validation-pdf-fields"
+name = "template-validation-pdf-fields"
+difficulty = "medium"
+role = "pm"
+skills = ["docx", "pdf"]
+tags = ["docx", "pdf"]

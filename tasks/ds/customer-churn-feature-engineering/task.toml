@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "customer-churn-feature-engineering"
+name = "customer-churn-feature-engineering"
+difficulty = "medium"
+role = "ds"
+skills = ["transactions"]
+tags = ["transactions"]

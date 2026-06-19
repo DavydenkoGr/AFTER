@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "s3-bucket-logging-configuration"
+name = "s3-bucket-logging-configuration"
+difficulty = "easy"
+role = "infra"
+skills = ["terraform"]
+tags = ["terraform"]

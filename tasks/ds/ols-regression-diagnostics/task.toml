@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "ols-regression-diagnostics"
+name = "ols-regression-diagnostics"
+difficulty = "medium"
+role = "ds"
+skills = ["statistics"]
+tags = ["statistics"]

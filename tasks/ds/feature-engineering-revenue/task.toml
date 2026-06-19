@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "feature-engineering-revenue"
+name = "feature-engineering-revenue"
+difficulty = "medium"
+role = "ds"
+skills = ["sql"]
+tags = ["sql"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-de-incremental-api-ingest"
+name = "Incremental API ingest with watermark repair"
+difficulty = "extra-hard"
+role = "de"
+skills = ["pipelines", "api", "configs"]
+tags = ["pipelines", "api", "configs"]

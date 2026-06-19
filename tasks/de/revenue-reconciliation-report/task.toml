@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "revenue-reconciliation-report"
+name = "revenue-reconciliation-report"
+difficulty = "hard"
+role = "de"
+skills = ["sql"]
+tags = ["sql"]

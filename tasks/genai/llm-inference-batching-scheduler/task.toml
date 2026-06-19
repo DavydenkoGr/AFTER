@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "llm-inference-batching-scheduler"
+name = "llm-inference-batching-scheduler"
+difficulty = "hard"
+role = "genai"
+skills = ["api"]
+tags = ["api"]

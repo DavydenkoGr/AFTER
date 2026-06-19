@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "k8s-deployment-diagnosis-fix"
+name = "k8s-deployment-diagnosis-fix"
+difficulty = "hard"
+role = "infra"
+skills = ["configs"]
+tags = ["configs"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "terraform-cost-estimator-workbook"
+name = "terraform-cost-estimator-workbook"
+difficulty = "medium"
+role = "infra"
+skills = ["xlsx"]
+tags = ["xlsx"]

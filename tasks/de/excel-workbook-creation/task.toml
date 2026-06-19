@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "excel-workbook-creation"
+name = "excel-workbook-creation"
+difficulty = "easy"
+role = "de"
+skills = ["xlsx"]
+tags = ["xlsx"]

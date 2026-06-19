@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "prompt-template-safety-linter"
+name = "prompt-template-safety-linter"
+difficulty = "easy"
+role = "genai"
+skills = ["factchecking"]
+tags = ["factchecking"]

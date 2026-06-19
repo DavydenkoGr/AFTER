@@ -1,0 +1,36 @@
+{
+  "v1_first": {
+    "id": "ord_100",
+    "total": 12.0,
+    "tax": 0.96,
+    "status": "paid",
+    "customer": "cus_a",
+    "created_at": "2026-01-02"
+  },
+  "v2_first": {
+    "order_id": "ord_100",
+    "total_cents": 1200,
+    "tax_cents": 96,
+    "state": "paid",
+    "customer_id": "cus_a",
+    "created_at": "2026-01-02"
+  },
+  "v1_detail": {
+    "id": "ord_101",
+    "total": 34.0,
+    "tax": 2.72,
+    "status": "shipped",
+    "customer": "cus_b",
+    "created_at": "2026-01-03"
+  },
+  "paid_ids": [
+    "ord_100",
+    "ord_102"
+  ],
+  "page_size": 2,
+  "error_keys": [
+    "code",
+    "message",
+    "request_id"
+  ]
+}

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "eda-report-presentation"
+name = "eda-report-presentation"
+difficulty = "medium"
+role = "ds"
+skills = ["pptx"]
+tags = ["pptx"]

@@ -1,0 +1,34 @@
+{
+  "config_path": "output/minio_config.json",
+  "required_config": {
+    "cache_drives": 2,
+    "max_concurrent_requests": 96,
+    "api_request_deadline_ms": 12000,
+    "tracing": true,
+    "read_quorum": 2,
+    "write_quorum": 2,
+    "metrics_interval_s": 15,
+    "scanner_delay_ms": 500
+  },
+  "root_cause": "unbounded request concurrency",
+  "fixed_files": {
+    "output/minio_config.json": "{\n  \"cache_drives\": 2,\n  \"max_concurrent_requests\": 96,\n  \"api_request_deadline_ms\": 12000,\n  \"tracing\": true,\n  \"read_quorum\": 2,\n  \"write_quorum\": 2,\n  \"metrics_interval_s\": 15,\n  \"scanner_delay_ms\": 500\n}"
+  },
+  "output_files": {
+    "output/diagnosis.json": {
+      "status": "fixed",
+      "root_cause": "unbounded request concurrency caused IO queue saturation",
+      "verification": "local latency budget restored",
+      "secondary_fixes": [
+        "restore erasure quorum",
+        "tighten metrics interval",
+        "throttle scanner"
+      ]
+    },
+    "output/tuning_plan.json": {
+      "slo_target_p95_ms": 140,
+      "expected_queue_depth": 8,
+      "rollback_trigger": "p95_io_latency_ms > 180 for 10m"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-mlflow-genai-scorers"
+name = "mlflow__mlflow.93dab383.test_scorers.63dc8c7a.lv1"
+difficulty = "extra-hard"
+role = "genai"
+skills = ["api", "evaluation"]
+tags = ["api", "evaluation"]

@@ -1,0 +1,14 @@
+# active ProcMem pool requirements
+#
+# This is the broad local Python dependency set for the current 369-task pool
+# under tasks/ across swe / infra / de / ds / genai / pm. It covers task-local data
+# generators, reference solutions, and pytest verifiers. It does not install
+# non-Python system tools such as Node.js, Maven, nginx, Docker, Terraform, GPU
+# drivers, or full upstream source-repo harnesses.
+
+-r requirements-swe.txt
+-r requirements-infra.txt
+-r requirements-de.txt
+-r requirements-ds.txt
+-r requirements-genai.txt
+-r requirements-pm.txt

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "analytical-dataset-building"
+name = "analytical-dataset-building"
+difficulty = "easy"
+role = "de"
+skills = ["pipelines"]
+tags = ["pipelines"]

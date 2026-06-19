@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "pdf-financial-tables-extraction"
+name = "pdf-financial-tables-extraction"
+difficulty = "medium"
+role = "de"
+skills = ["pdf"]
+tags = ["pdf"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "pptx-qa-deck-generator"
+name = "pptx-qa-deck-generator"
+difficulty = "easy"
+role = "genai"
+skills = ["pptx"]
+tags = ["pptx"]

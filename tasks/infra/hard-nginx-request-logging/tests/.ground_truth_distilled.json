@@ -1,0 +1,23 @@
+{
+  "required_snippets": [
+    "map $http_x_request_id $benchmark_request_id",
+    "limit_conn_zone $binary_remote_addr zone=benchmark_conn:10m",
+    "\"request_id\":\"$benchmark_request_id\"",
+    "add_header X-Request-Id $benchmark_request_id always",
+    "limit_conn benchmark_conn 20",
+    "location = /healthz"
+  ],
+  "fixed_files": {
+    "output/benchmark-site.conf": "limit_req_zone $binary_remote_addr zone=benchmark:10m rate=5r/s;\nlimit_conn_zone $binary_remote_addr zone=benchmark_conn:10m;\nmap $http_x_request_id $benchmark_request_id {\n    default $http_x_request_id;\n    \"\" $request_id;\n}\nlog_format benchmark_json escape=json '{\"request_id\":\"$benchmark_request_id\",\"method\":\"$request_method\",\"uri\":\"$request_uri\",\"status\":$status,\"request_time\":$request_time,\"upstream_response_time\":\"$upstream_response_time\"}';\n\nserver {\n    listen 8080;\n    access_log /var/log/nginx/benchmark-access.log benchmark_json;\n    error_page 404 /404.html;\n\n    location = /healthz {\n        access_log off;\n        return 200 \"ok\";\n    }\n\n    location / {\n        add_header X-Request-Id $benchmark_request_id always;\n        limit_req zone=benchmark burst=10 nodelay;\n        limit_conn benchmark_conn 20;\n        proxy_pass http://app:8000;\n    }\n\n    location = /404.html {\n        internal;\n        default_type text/html;\n        return 404 '<h1>Not found</h1>';\n    }\n}\n"
+  },
+  "report": {
+    "status": "patched",
+    "config": "benchmark-site.conf"
+  },
+  "routing_audit": {
+    "health_path": "/healthz",
+    "request_id_header": "X-Request-Id",
+    "max_connections_per_ip": 20,
+    "peak_rps": 180
+  }
+}

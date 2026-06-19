@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "method": "huggingface_row",
+  "files": [
+    "hf_row.json",
+    "hf_query.json",
+    "problem_statement.md",
+    "patch.diff",
+    "test_patch.diff",
+    "fail_to_pass.json",
+    "pass_to_pass.json"
+  ],
+  "revision": "0c6e9b3f3cd2a42b577a7d84710b6e2470754739",
+  "source_verifier_available": true,
+  "source_verifier_status": "available",
+  "notes": [],
+  "error": ""
+}

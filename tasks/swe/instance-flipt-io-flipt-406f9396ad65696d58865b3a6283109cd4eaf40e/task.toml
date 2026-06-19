@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "instance-flipt-io-flipt-406f9396ad65696d58865b3a6283109cd4eaf40e"
+name = "Add HTTPS serving configuration validation"
+difficulty = "medium"
+role = "swe"
+skills = ["configs", "api"]
+tags = ["configs", "api"]

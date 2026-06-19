@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "method": "local_copy",
+  "source": "skillsbench",
+  "task_ref": "shock-analysis-supply",
+  "remote_repo": "github.com/benchflow-ai/skillsbench",
+  "remote_path": "tasks/shock-analysis-supply"
+}

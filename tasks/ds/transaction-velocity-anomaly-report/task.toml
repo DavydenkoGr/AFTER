@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "transaction-velocity-anomaly-report"
+name = "transaction-velocity-anomaly-report"
+difficulty = "medium"
+role = "ds"
+skills = ["transactions"]
+tags = ["transactions"]

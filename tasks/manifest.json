@@ -1,0 +1,1219 @@
+[
+  {
+    "task_id": "csv-to-jsonl-conversion",
+    "role": "de",
+    "skills": [
+      "api"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "schema-generator-duckdb",
+    "role": "de",
+    "skills": [
+      "api"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "fix-pyproject-toml",
+    "role": "de",
+    "skills": [
+      "configs"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "docker-compose-fix",
+    "role": "de",
+    "skills": [
+      "configs"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "debug-parquet-partitioning",
+    "role": "de",
+    "skills": [
+      "debugging"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "expand-contract-migration-orders",
+    "role": "de",
+    "skills": [
+      "migrations"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "additive-column-migration",
+    "role": "de",
+    "skills": [
+      "migrations"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "pdf-financial-tables-extraction",
+    "role": "de",
+    "skills": [
+      "pdf"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "sales-pivot-analysis",
+    "role": "de",
+    "skills": [
+      "pipelines",
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "analytical-dataset-building",
+    "role": "de",
+    "skills": [
+      "pipelines"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "top-n-products-etl",
+    "role": "de",
+    "skills": [
+      "sql"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "revenue-reconciliation-report",
+    "role": "de",
+    "skills": [
+      "sql"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "reconciliation-report-generation",
+    "role": "de",
+    "skills": [
+      "statistics"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "etl-migration-validation",
+    "role": "de",
+    "skills": [
+      "statistics"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "kafka-consumer-lag-analysis",
+    "role": "de",
+    "skills": [
+      "statistics"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "kafka-message-deserializer",
+    "role": "de",
+    "skills": [
+      "testing"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "csv-to-parquet-deduplication",
+    "role": "de",
+    "skills": [
+      "testing"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "incremental-etl-schema-drift",
+    "role": "de",
+    "skills": [
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "data-profiling-anomaly-detection",
+    "role": "de",
+    "skills": [
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "excel-workbook-creation",
+    "role": "de",
+    "skills": [
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "schema-migration-audit",
+    "role": "de",
+    "skills": [
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "prompt-injection-classifier",
+    "role": "ds",
+    "skills": [
+      "factchecking"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "custom-neural-network-lightautoml",
+    "role": "ds",
+    "skills": [
+      "model_training"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "multi-series-demand-forecasting",
+    "role": "ds",
+    "skills": [
+      "model_training",
+      "evaluation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "tabular-neural-network-training",
+    "role": "ds",
+    "skills": [
+      "model_training"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "feature-importance-extraction",
+    "role": "ds",
+    "skills": [
+      "pdf"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "pii-redaction-pdf",
+    "role": "ds",
+    "skills": [
+      "pdf"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "feature-importance-chart",
+    "role": "ds",
+    "skills": [
+      "pptx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "eda-report-presentation",
+    "role": "ds",
+    "skills": [
+      "pptx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "feature-engineering-revenue",
+    "role": "ds",
+    "skills": [
+      "sql"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "ols-regression-diagnostics",
+    "role": "ds",
+    "skills": [
+      "statistics"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "ab-test-analysis-report",
+    "role": "ds",
+    "skills": [
+      "statistics"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "cross-validation-implementation-tests",
+    "role": "ds",
+    "skills": [
+      "testing"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "customer-churn-feature-engineering",
+    "role": "ds",
+    "skills": [
+      "transactions"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "transaction-velocity-anomaly-report",
+    "role": "ds",
+    "skills": [
+      "transactions"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "clinical-trial-data-validation",
+    "role": "ds",
+    "skills": [
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "sales-report-reconciliation",
+    "role": "ds",
+    "skills": [
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "regression-residuals-workbook",
+    "role": "ds",
+    "skills": [
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "customer-segmentation-workbook",
+    "role": "ds",
+    "skills": [
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "llm-inference-batching-scheduler",
+    "role": "genai",
+    "skills": [
+      "api"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "deepset-ai-haystack-92-accd8b1",
+    "role": "genai",
+    "skills": [
+      "evaluation",
+      "rag"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "google-quest-challenge",
+    "role": "genai",
+    "skills": [
+      "evaluation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "prompt-injection-classifier-2",
+    "role": "genai",
+    "skills": [
+      "factchecking"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "pii-audit-pipeline",
+    "role": "genai",
+    "skills": [
+      "factchecking"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "prompt-template-safety-linter",
+    "role": "genai",
+    "skills": [
+      "factchecking"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "qa-extraction-json",
+    "role": "genai",
+    "skills": [
+      "pdf"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "receipt-pdf-generator",
+    "role": "genai",
+    "skills": [
+      "pdf"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "pptx-qa-deck-generator",
+    "role": "genai",
+    "skills": [
+      "pptx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "llm-slide-schema-validation",
+    "role": "genai",
+    "skills": [
+      "pptx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "prompt-template-generator",
+    "role": "genai",
+    "skills": [
+      "prompting"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "invoice-extraction-validation",
+    "role": "genai",
+    "skills": [
+      "prompting"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "deepset-ai-haystack-3546-a260299",
+    "role": "genai",
+    "skills": [
+      "rag",
+      "evaluation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "batch-retrieval-system",
+    "role": "genai",
+    "skills": [
+      "rag"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "retrieval-evaluation-harness",
+    "role": "genai",
+    "skills": [
+      "rag"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "adaptive-cruise-control",
+    "role": "infra",
+    "skills": [
+      "configs",
+      "pipelines"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "docker-compose-fix-3",
+    "role": "infra",
+    "skills": [
+      "configs"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "k8s-deployment-diagnosis-fix",
+    "role": "infra",
+    "skills": [
+      "configs"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "dockerfile-generator",
+    "role": "infra",
+    "skills": [
+      "containers"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "dockerfile-parameterization",
+    "role": "infra",
+    "skills": [
+      "containers"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "dockerfile-migration",
+    "role": "infra",
+    "skills": [
+      "migrations"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "prometheus-alerts-migration",
+    "role": "infra",
+    "skills": [
+      "migrations"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "github-actions-optimization",
+    "role": "infra",
+    "skills": [
+      "pipelines"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "terraform-dependency-graph",
+    "role": "infra",
+    "skills": [
+      "pipelines"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "terraform-ec2-iam-ssm",
+    "role": "infra",
+    "skills": [
+      "terraform"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "s3-bucket-logging-configuration",
+    "role": "infra",
+    "skills": [
+      "terraform"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "s3-replication-terraform-module",
+    "role": "infra",
+    "skills": [
+      "terraform"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "incident-sla-compliance-workbook",
+    "role": "infra",
+    "skills": [
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "terraform-cost-estimator-workbook",
+    "role": "infra",
+    "skills": [
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "template-filler-with-placeholders",
+    "role": "pm",
+    "skills": [
+      "docx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "nested-table-report-generator",
+    "role": "pm",
+    "skills": [
+      "docx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "brand-formatting-application",
+    "role": "pm",
+    "skills": [
+      "pptx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "sprint-velocity-drift-detection",
+    "role": "pm",
+    "skills": [
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "release-notes-adjudication",
+    "role": "pm",
+    "skills": [
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "reserves-at-risk-calc",
+    "role": "pm",
+    "skills": [
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "shock-analysis-supply",
+    "role": "pm",
+    "skills": [
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "mlflow-mlflow-93dab383-test-dependencies-schema-7019486f-lv1",
+    "role": "swe",
+    "skills": [
+      "api"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "instance-flipt-io-flipt-406f9396ad65696d58865b3a6283109cd4eaf40e",
+    "role": "swe",
+    "skills": [
+      "configs",
+      "api"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "kubernetes-manifest-generator",
+    "role": "swe",
+    "skills": [
+      "containers"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "docker-compose-validation",
+    "role": "swe",
+    "skills": [
+      "containers"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "deepset-ai-haystack-3837-e0d9ac8",
+    "role": "swe",
+    "skills": [
+      "debugging"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "conditional-section-removal",
+    "role": "swe",
+    "skills": [
+      "docx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "multi-section-report-filler",
+    "role": "swe",
+    "skills": [
+      "docx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "json-config-migration",
+    "role": "swe",
+    "skills": [
+      "migrations"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "pickle-to-json-migration",
+    "role": "swe",
+    "skills": [
+      "migrations"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "billing-module-refactor",
+    "role": "swe",
+    "skills": [
+      "refactoring"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "notification-sender-refactor",
+    "role": "swe",
+    "skills": [
+      "refactoring"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "leaderboard-query-module",
+    "role": "swe",
+    "skills": [
+      "sql"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "find-removed-items",
+    "role": "swe",
+    "skills": [
+      "sql"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "url-slug-generator-tests",
+    "role": "swe",
+    "skills": [
+      "testing"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "rate-limiter-test-suite",
+    "role": "swe",
+    "skills": [
+      "testing"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "invoice-reconciliation",
+    "role": "swe",
+    "skills": [
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "user-registration-validator",
+    "role": "swe",
+    "skills": [
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hierarchical-ranking-analysis",
+    "role": "de",
+    "skills": [
+      "sql",
+      "statistics"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "jsonl-schema-validation",
+    "role": "de",
+    "skills": [
+      "api",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "type-coercion-debugging",
+    "role": "de",
+    "skills": [
+      "debugging",
+      "testing"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "inventory-reconciliation-validation",
+    "role": "ds",
+    "skills": [
+      "sql",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "ab-test-validation",
+    "role": "ds",
+    "skills": [
+      "statistics",
+      "testing"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "jsonl-dataset-generator",
+    "role": "genai",
+    "skills": [
+      "api",
+      "docx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "acroform-field-validator",
+    "role": "genai",
+    "skills": [
+      "api",
+      "pdf"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "redact-sensitive-data",
+    "role": "genai",
+    "skills": [
+      "pdf",
+      "pptx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "docx-sanitization-pdf-redaction",
+    "role": "genai",
+    "skills": [
+      "docx",
+      "pdf",
+      "pptx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "formula-audit-tool",
+    "role": "infra",
+    "skills": [
+      "xlsx",
+      "configs"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "yaml-type-coercion-fix",
+    "role": "infra",
+    "skills": [
+      "configs",
+      "debugging"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "acroform-field-validation",
+    "role": "pm",
+    "skills": [
+      "pdf",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "employee-report-generation",
+    "role": "pm",
+    "skills": [
+      "docx",
+      "pdf",
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "reconcile-presentation-to-excel",
+    "role": "pm",
+    "skills": [
+      "pptx",
+      "xlsx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "template-merger-pptx",
+    "role": "pm",
+    "skills": [
+      "docx",
+      "pptx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "template-validation-pdf-fields",
+    "role": "pm",
+    "skills": [
+      "docx",
+      "pdf"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "kubernetes-manifest-repair-3",
+    "role": "swe",
+    "skills": [
+      "configs",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "template-filler-validation",
+    "role": "swe",
+    "skills": [
+      "docx",
+      "testing"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-minio-runtime-config",
+    "role": "infra",
+    "skills": [
+      "configs",
+      "debugging"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-nginx-request-logging",
+    "role": "infra",
+    "skills": [
+      "configs"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-mlflow-genai-scorers",
+    "role": "genai",
+    "skills": [
+      "api",
+      "evaluation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-pptx-reference-formatting",
+    "role": "pm",
+    "skills": [
+      "pptx"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "edit-pdf",
+    "role": "pm",
+    "skills": [
+      "pdf"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-pm-vendor-proposal-scorecard",
+    "role": "pm",
+    "skills": [
+      "docx",
+      "xlsx",
+      "evaluation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-genai-hybrid-rag-citations",
+    "role": "genai",
+    "skills": [
+      "rag",
+      "factchecking",
+      "evaluation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-swe-api-version-bridge",
+    "role": "swe",
+    "skills": [
+      "api",
+      "migrations",
+      "testing"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-swe-plugin-query-refactor",
+    "role": "swe",
+    "skills": [
+      "refactoring",
+      "sql",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-de-incremental-api-ingest",
+    "role": "de",
+    "skills": [
+      "pipelines",
+      "api",
+      "configs"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-de-partner-feed-rulebook",
+    "role": "de",
+    "skills": [
+      "statistics",
+      "xlsx",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-ds-stratified-experiment-audit",
+    "role": "ds",
+    "skills": [
+      "statistics",
+      "xlsx",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-ds-paper-claim-leaderboard",
+    "role": "ds",
+    "skills": [
+      "factchecking",
+      "pdf",
+      "evaluation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-de-schema-contract-migration",
+    "role": "de",
+    "skills": [
+      "sql",
+      "migrations",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-ds-leakage-resistant-readmission-model",
+    "role": "ds",
+    "skills": [
+      "model_training",
+      "pipelines",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-genai-prompt-policy-eval-pack",
+    "role": "genai",
+    "skills": [
+      "prompting",
+      "docx",
+      "evaluation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-terraform-migration",
+    "role": "infra",
+    "skills": [
+      "terraform",
+      "migrations",
+      "configs"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-pdf-excel-diff",
+    "role": "pm",
+    "skills": [
+      "pdf",
+      "xlsx",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  },
+  {
+    "task_id": "hard-swe-layered-config-debug",
+    "role": "swe",
+    "skills": [
+      "debugging",
+      "configs",
+      "validation"
+    ],
+    "split": "test",
+    "included": true
+  }
+]

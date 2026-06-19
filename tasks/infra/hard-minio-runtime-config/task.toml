@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-minio-runtime-config"
+name = "Repair compact MinIO runtime latency config"
+difficulty = "extra-hard"
+role = "infra"
+skills = ["configs", "debugging"]
+tags = ["configs", "debugging"]

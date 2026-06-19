@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "incremental-etl-schema-drift"
+name = "incremental-etl-schema-drift"
+difficulty = "medium"
+role = "de"
+skills = ["validation"]
+tags = ["validation"]

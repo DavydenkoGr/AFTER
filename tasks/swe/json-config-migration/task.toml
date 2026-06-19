@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "json-config-migration"
+name = "json-config-migration"
+difficulty = "medium"
+role = "swe"
+skills = ["migrations"]
+tags = ["migrations"]

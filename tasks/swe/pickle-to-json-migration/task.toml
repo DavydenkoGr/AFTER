@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "pickle-to-json-migration"
+name = "pickle-to-json-migration"
+difficulty = "medium"
+role = "swe"
+skills = ["migrations"]
+tags = ["migrations"]

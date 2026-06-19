@@ -1,0 +1,27 @@
+# PM role requirements for tasks/pm/
+
+pytest>=8.0
+pandas>=2.0,<3
+numpy>=1.24,<2
+scipy>=1.13
+scikit-learn>=1.3,<1.8
+openpyxl
+polars
+python-docx
+python-pptx
+Pillow>=10.0
+pypdf
+pdfrw>=0.4
+pdfplumber
+PyMuPDF>=1.24
+reportlab
+weasyprint>=62.0
+pandera>=0.20
+pydantic>=2.7
+jsonschema>=4.21
+setuptools>=68.0,<81
+rouge-score>=0.1.2
+nltk>=3.8
+lxml>=5.0
+rapidfuzz>=3.9
+xlrd>=2.0.1

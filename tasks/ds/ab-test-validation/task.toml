@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "ab-test-validation"
+name = "ab-test-validation"
+difficulty = "hard"
+role = "ds"
+skills = ["statistics", "testing"]
+tags = ["statistics", "testing"]

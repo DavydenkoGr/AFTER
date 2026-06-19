@@ -1,0 +1,7 @@
+[
+  "tests/utils/test_validation.py",
+  "tests/entities/test_input_tag.py",
+  "tests/gateway/providers/test_provider_utils.py",
+  "tests/genai/datasets/test_fluent.py",
+  "tests/models/test_auth_policy.py"
+]

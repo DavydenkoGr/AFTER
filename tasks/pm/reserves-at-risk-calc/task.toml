@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "reserves-at-risk-calc"
+name = "reserves-at-risk-calc"
+difficulty = "easy"
+role = "pm"
+skills = ["xlsx"]
+tags = ["xlsx"]

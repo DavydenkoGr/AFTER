@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "mlflow-mlflow-93dab383-test-dependencies-schema-7019486f-lv1"
+name = "mlflow__mlflow.93dab383.test_dependencies_schema.7019486f.lv1"
+difficulty = "medium"
+role = "swe"
+skills = ["api"]
+tags = ["api"]

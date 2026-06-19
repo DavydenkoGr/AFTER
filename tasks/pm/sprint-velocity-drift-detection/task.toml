@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "sprint-velocity-drift-detection"
+name = "sprint-velocity-drift-detection"
+difficulty = "easy"
+role = "pm"
+skills = ["validation"]
+tags = ["validation"]

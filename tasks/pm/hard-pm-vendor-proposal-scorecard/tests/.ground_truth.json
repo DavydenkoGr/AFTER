@@ -1,0 +1,54 @@
+{
+  "recommended_vendor": "BetaForge",
+  "ranked_vendors": [
+    "BetaForge",
+    "GammaLane",
+    "AlphaWorks"
+  ],
+  "disqualified_vendors": [
+    "AlphaWorks"
+  ],
+  "total_scores": {
+    "BetaForge": 87.5,
+    "GammaLane": 50.6,
+    "AlphaWorks": 0.0
+  },
+  "component_scores": {
+    "BetaForge": {
+      "technical": 97,
+      "delivery": 95,
+      "price": 73.5,
+      "risk": 84.0
+    },
+    "GammaLane": {
+      "technical": 45,
+      "delivery": 80,
+      "price": 84.6,
+      "risk": 0
+    },
+    "AlphaWorks": {
+      "technical": 52,
+      "delivery": 65,
+      "price": 65.2,
+      "risk": 0
+    }
+  },
+  "adjusted_costs": {
+    "BetaForge": 185840.0,
+    "GammaLane": 172480.0,
+    "AlphaWorks": 195700.0
+  },
+  "required_evidence": {
+    "BetaForge": [
+      "EU and US data residency",
+      "24x5 support",
+      "Advanced anomaly monitoring"
+    ],
+    "GammaLane": [
+      "additional 22000"
+    ],
+    "AlphaWorks": [
+      "US-only"
+    ]
+  }
+}

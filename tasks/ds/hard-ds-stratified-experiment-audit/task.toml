@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-ds-stratified-experiment-audit"
+name = "Stratified experiment audit with CUPED"
+difficulty = "extra-hard"
+role = "ds"
+skills = ["statistics", "xlsx", "validation"]
+tags = ["statistics", "xlsx", "validation"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-ds-leakage-resistant-readmission-model"
+name = "Leakage-resistant readmission model"
+difficulty = "extra-hard"
+role = "ds"
+skills = ["model_training", "pipelines", "validation"]
+tags = ["model_training", "pipelines", "validation"]

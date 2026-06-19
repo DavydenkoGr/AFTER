@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "custom-neural-network-lightautoml"
+name = "custom-neural-network-lightautoml"
+difficulty = "hard"
+role = "ds"
+skills = ["model_training"]
+tags = ["model_training"]

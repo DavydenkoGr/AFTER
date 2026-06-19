@@ -1,0 +1,25 @@
+{
+  "n_issues": 4,
+  "issues": [
+    {
+      "service": "mlflow",
+      "problem": "Port conflict: both jupyter and mlflow map to host port 8080",
+      "fix": "Change mlflow host port from 8080 to 5000 (or another free port)"
+    },
+    {
+      "service": "postgres",
+      "problem": "Missing healthcheck: mlflow depends_on postgres with condition service_healthy, but postgres has no healthcheck",
+      "fix": "Add healthcheck with pg_isready command to postgres service"
+    },
+    {
+      "service": "mlflow",
+      "problem": "Volume mount syntax error: './mlflow-artifacts/opt/mlflow/artifacts' is missing colon separator",
+      "fix": "Change to './mlflow-artifacts:/opt/mlflow/artifacts' with colon between host and container paths"
+    },
+    {
+      "service": "redis",
+      "problem": "Missing restart policy: redis should have restart: unless-stopped",
+      "fix": "Add 'restart: unless-stopped' to redis service"
+    }
+  ]
+}

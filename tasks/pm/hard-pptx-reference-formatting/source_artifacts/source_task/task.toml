@@ -1,0 +1,19 @@
+version = "1.0"
+
+[metadata]
+name = "pptx-reference-formatting"
+difficulty = "medium"
+category = "document-processing"
+tags = ["pptx", "powerpoint", "formatting", "xml", "office"]
+
+[source]
+origin = "skillsbench"
+task_id = "pptx-reference-formatting"
+
+[skills]
+required = ["pptx"]
+
+[evaluation]
+timeout_sec = "900"
+test_file = "tests/test_outputs.py"
+grading = "pytest"

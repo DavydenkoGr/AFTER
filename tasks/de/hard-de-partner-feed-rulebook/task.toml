@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-de-partner-feed-rulebook"
+name = "Partner feed cleaning and validation rulebook"
+difficulty = "extra-hard"
+role = "de"
+skills = ["statistics", "xlsx", "validation"]
+tags = ["statistics", "xlsx", "validation"]

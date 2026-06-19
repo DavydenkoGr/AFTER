@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "jsonl-dataset-generator"
+name = "jsonl-dataset-generator"
+difficulty = "easy"
+role = "genai"
+skills = ["api", "docx"]
+tags = ["api", "docx"]

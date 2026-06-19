@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "owner": "openai",
+  "repo": "mle-bench",
+  "ref": "main",
+  "path": "mlebench/competitions/google-quest-challenge",
+  "method": "git_sparse_checkout",
+  "files": [
+    "checksums.yaml",
+    "classes.py",
+    "config.yaml",
+    "description.md",
+    "description_obfuscated.md",
+    "grade.py",
+    "kernels.txt",
+    "leaderboard.csv",
+    "prepare.py"
+  ]
+}

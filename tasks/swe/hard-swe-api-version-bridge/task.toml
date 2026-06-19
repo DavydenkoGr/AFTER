@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-swe-api-version-bridge"
+name = "API version bridge compatibility repair"
+difficulty = "extra-hard"
+role = "swe"
+skills = ["api", "migrations", "testing"]
+tags = ["api", "migrations", "testing"]

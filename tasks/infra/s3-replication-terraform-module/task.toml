@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "s3-replication-terraform-module"
+name = "s3-replication-terraform-module"
+difficulty = "easy"
+role = "infra"
+skills = ["terraform"]
+tags = ["terraform"]

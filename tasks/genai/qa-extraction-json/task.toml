@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "qa-extraction-json"
+name = "qa-extraction-json"
+difficulty = "medium"
+role = "genai"
+skills = ["pdf"]
+tags = ["pdf"]

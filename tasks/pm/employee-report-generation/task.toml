@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "employee-report-generation"
+name = "employee-report-generation"
+difficulty = "hard"
+role = "pm"
+skills = ["docx", "pdf", "xlsx"]
+tags = ["docx", "pdf", "xlsx"]

@@ -1,0 +1,24 @@
+log:
+  level: WARN
+
+# ui:
+#   enabled: true
+
+# cors:
+#   enabled: false
+#   allowed_origins: "*"
+
+# cache:
+#   memory:
+#     enabled: false
+#     items: 500
+
+# server:
+#   host: 0.0.0.0
+#   http_port: 8080
+#   grpc_port: 9000
+
+db:
+  url: postgres://postgres@localhost:5432/flipt?sslmode=disable
+  migrations:
+    path: ./config/migrations

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "template-merger-pptx"
+name = "template-merger-pptx"
+difficulty = "easy"
+role = "pm"
+skills = ["docx", "pptx"]
+tags = ["docx", "pptx"]

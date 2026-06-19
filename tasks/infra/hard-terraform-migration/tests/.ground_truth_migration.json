@@ -1,0 +1,31 @@
+{
+  "resources": {
+    "compute_instances": 3,
+    "networks": 1,
+    "subnets": 2,
+    "firewall_rules": 3,
+    "storage_buckets": 1,
+    "total": 10
+  },
+  "alerts": [
+    "api_latency_high",
+    "disk_usage_high",
+    "instance_down",
+    "error_rate_high",
+    "gpu_memory_high"
+  ],
+  "dashboard_panels": [
+    "cpu_usage",
+    "memory_usage",
+    "api_latency",
+    "error_rate",
+    "gpu_utilization",
+    "disk_usage"
+  ],
+  "required_labels": {
+    "env": "prod",
+    "owner": "ml-platform"
+  },
+  "service_account_scope": "https://www.googleapis.com/auth/cloud-platform",
+  "bucket_uniform_access": true
+}

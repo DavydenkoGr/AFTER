@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "deepset-ai-haystack-3546-a260299"
+name = "Batch dense embedding queries with aligned filters"
+difficulty = "easy"
+role = "genai"
+skills = ["rag", "evaluation"]
+tags = ["rag", "evaluation"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "github-actions-optimization"
+name = "github-actions-optimization"
+difficulty = "hard"
+role = "infra"
+skills = ["pipelines"]
+tags = ["pipelines"]

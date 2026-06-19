@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "schema-generator-duckdb"
+name = "schema-generator-duckdb"
+difficulty = "easy"
+role = "de"
+skills = ["api"]
+tags = ["api"]

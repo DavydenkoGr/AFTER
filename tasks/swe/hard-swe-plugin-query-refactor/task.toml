@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-swe-plugin-query-refactor"
+name = "Plugin SQL query policy refactor"
+difficulty = "extra-hard"
+role = "swe"
+skills = ["refactoring", "sql", "validation"]
+tags = ["refactoring", "sql", "validation"]

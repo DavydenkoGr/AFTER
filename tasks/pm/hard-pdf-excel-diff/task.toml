@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-pdf-excel-diff"
+name = "pdf-excel-diff"
+difficulty = "extra-hard"
+role = "pm"
+skills = ["pdf", "xlsx", "validation"]
+tags = ["pdf", "xlsx", "validation"]

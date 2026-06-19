@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "csv-to-parquet-deduplication"
+name = "csv-to-parquet-deduplication"
+difficulty = "easy"
+role = "de"
+skills = ["testing"]
+tags = ["testing"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "nested-table-report-generator"
+name = "nested-table-report-generator"
+difficulty = "medium"
+role = "pm"
+skills = ["docx"]
+tags = ["docx"]

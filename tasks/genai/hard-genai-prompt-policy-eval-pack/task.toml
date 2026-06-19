@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-genai-prompt-policy-eval-pack"
+name = "Support prompt policy eval pack"
+difficulty = "extra-hard"
+role = "genai"
+skills = ["prompting", "docx", "evaluation"]
+tags = ["prompting", "docx", "evaluation"]

@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-terraform-migration"
+name = "Terraform + Monitoring Migration"
+difficulty = "extra-hard"
+role = "infra"
+skills = ["terraform", "migrations", "configs"]
+tags = ["terraform", "migrations", "configs"]

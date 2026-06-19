@@ -1,0 +1,20 @@
+[
+  {
+    "row_index": 42,
+    "column": "amount",
+    "check": "in_range(0.01, 100000)",
+    "value": -5.0
+  },
+  {
+    "row_index": 99,
+    "column": "currency",
+    "check": "isin({'EUR', 'RUB', 'USD'})",
+    "value": "GBP"
+  },
+  {
+    "row_index": 150,
+    "column": "transaction_id",
+    "check": "field_uniqueness",
+    "value": 1001
+  }
+]

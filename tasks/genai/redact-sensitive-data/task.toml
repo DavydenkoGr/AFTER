@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "B"
+
+[task]
+id = "redact-sensitive-data"
+name = "redact-sensitive-data"
+difficulty = "hard"
+role = "genai"
+skills = ["pdf", "pptx"]
+tags = ["pdf", "pptx"]

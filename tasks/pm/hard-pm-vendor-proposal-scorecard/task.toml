@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-pm-vendor-proposal-scorecard"
+name = "Vendor proposal scorecard with pricing reconciliation"
+difficulty = "extra-hard"
+role = "pm"
+skills = ["docx", "xlsx", "evaluation"]
+tags = ["docx", "xlsx", "evaluation"]

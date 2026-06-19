@@ -1,0 +1,12 @@
+[benchmark]
+name = "AFTER"
+version = "v0"
+tier = "A"
+
+[task]
+id = "hard-nginx-request-logging"
+name = "Configure Nginx request logging and rate limits"
+difficulty = "extra-hard"
+role = "infra"
+skills = ["configs"]
+tags = ["configs"]
